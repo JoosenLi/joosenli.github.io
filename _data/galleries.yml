@@ -178,6 +178,7 @@ kitchen:
     - { file: "/images/galleries/kitchen/kitchen-22.jpg", label: "Homemade Pan-Fried Buns", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-23.jpg", label: "Lemon Pan-Fried Chicken", location: "Home Kitchen", cover: true }
     - { file: "/images/galleries/kitchen/kitchen-24.jpg", label: "Thai Spicy Shrimp", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-25.jpg", label: "Soy Sauce Chicken", location: "Home Kitchen" }
 run:
   title: "Running Wall"
   intro: "Race mornings, group runs, and the rhythm of long roads."
