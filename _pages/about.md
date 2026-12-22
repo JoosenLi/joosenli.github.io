@@ -580,7 +580,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 </a>
 <p class="publication-feature__text">
 <strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong><br>
-<strong>Qiaoxin Li</strong>, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu<br>
+<strong>Qiaoxin Li</strong>, Pierre-Antoine Comby, Wenqi Huang, Chaithya Giliyar Radhakrishna, Philippe Ciuciu<br>
 <em>ICLR 2027</em><br>
 <a href="https://arxiv.org/pdf/2612.26308">[paper]</a> <a href="https://github.com/JoosenLi/FD-Gauss">[code]</a> <a href="https://www.youtube.com/watch?v=Wu0EPk1r2b4" data-video="Wu0EPk1r2b4" aria-haspopup="dialog">[video]</a>
 </p>
