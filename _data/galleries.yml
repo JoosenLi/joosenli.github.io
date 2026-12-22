@@ -6,8 +6,8 @@ lens:
   intro: "Light, water, flowers, mountains, and the quiet luck of looking twice."
   altPrefix: "Photograph"
   photos:
-    - { file: "/images/galleries/lens/lens-01.jpg", label: "Alpine Ridge", location: "The Alps", cover: true }
-    - { file: "/images/galleries/lens/lens-02.jpg", label: "Small Alpine Chapel", location: "The Alps" }
+    - { file: "/images/galleries/lens/lens-01.jpg", label: "Alpine Ridge", location: "Near Neuschwanstein Castle, Germany", cover: true }
+    - { file: "/images/galleries/lens/lens-02.jpg", label: "Small Alpine Chapel", location: "Near Neuschwanstein Castle, Germany" }
     - { file: "/images/galleries/lens/lens-03.jpg", label: "Aegean Blue", location: "Aegean Sea, Greece" }
     - { file: "/images/galleries/lens/lens-04.jpg", label: "Spring Blossoms", location: "Paris, France" }
     - { file: "/images/galleries/lens/lens-05.jpg", label: "Coast From Above", location: "Barcelona, Spain" }
