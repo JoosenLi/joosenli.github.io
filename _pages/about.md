@@ -455,7 +455,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     <article class="news-card news-card--highlight">
       <span class="news-card__tag">Paper Acceptance</span>
       <time datetime="2026-12">2026.12</time>
-      <h2>FD-Gauss accepted to ICLR 2027</h2>
+      <h2>Fourier-Dual Gaussians accepted to ICLR 2027</h2>
       <p><strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong> was accepted by <strong>ICLR 2027</strong>. It fits continuous Gaussians directly to raw k-space, with no grid, NUFFT, or rasterization.</p>
       <a href="https://arxiv.org/pdf/2612.26308">Paper</a>
       <a href="https://github.com/JoosenLi/FD-Gauss">Code</a>
@@ -575,8 +575,8 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 ### MR Imaging
 
 <div class="publication-feature">
-<a class="publication-poster" href="{{ '/images/FD-Gauss.jpg' | relative_url }}" aria-label="Enlarge the FD-Gauss poster" aria-haspopup="dialog">
-  <img src="{{ '/images/FD-Gauss.jpg' | relative_url }}" alt="FD-Gauss illustrated overview: fitting 3D Gaussians directly to raw k-space for non-Cartesian parallel MRI reconstruction, ICLR 2027." width="1672" height="941" loading="lazy" decoding="async">
+<a class="publication-poster" href="{{ '/images/Fourier-Dual-Gaussian.jpg' | relative_url }}" aria-label="Enlarge the Fourier-Dual Gaussian poster" aria-haspopup="dialog">
+  <img src="{{ '/images/Fourier-Dual-Gaussian.jpg' | relative_url }}" alt="Fourier-Dual Gaussian illustrated overview: fitting 3D Gaussians directly to raw k-space for non-Cartesian parallel MRI reconstruction, ICLR 2027." width="1672" height="941" loading="lazy" decoding="async">
 </a>
 <p class="publication-feature__text">
 <strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong><br>
@@ -586,7 +586,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 </p>
 </div>
 
-<dialog class="publication-player" aria-label="FD-Gauss video">
+<dialog class="publication-player" aria-label="Fourier-Dual Gaussian video">
   <button type="button" class="publication-lightbox__close" aria-label="Close video">&times;</button>
   <div class="publication-player__frame"></div>
 </dialog>
@@ -600,7 +600,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     event.preventDefault();
     const player = document.createElement('iframe');
     player.src = `https://www.youtube-nocookie.com/embed/${event.currentTarget.dataset.video}?autoplay=1&rel=0`;
-    player.title = 'FD-Gauss video';
+    player.title = 'Fourier-Dual Gaussian video';
     player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.allowFullscreen = true;
