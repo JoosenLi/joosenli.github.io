@@ -574,9 +574,47 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 
 ### MR Imaging
 
-**Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction**  
-**Qiaoxin Li**, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu  
-*ICLR 2027* [[paper]](https://arxiv.org/pdf/2612.26308) [[code]](https://github.com/JoosenLi/FD-Gauss) [[video]](https://www.youtube.com/watch?v=Wu0EPk1r2b4)
+<div class="publication-feature">
+<a class="publication-video" href="https://www.youtube.com/watch?v=Wu0EPk1r2b4" data-video="Wu0EPk1r2b4" aria-label="Play the FD-Gauss video, 10 minutes 9 seconds" aria-haspopup="dialog">
+  <img src="{{ '/images/FD-Gauss-video.jpg' | relative_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+  <span class="publication-video__time" aria-hidden="true">10:09</span>
+</a>
+<p class="publication-feature__text">
+<strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong><br>
+<strong>Qiaoxin Li</strong>, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu<br>
+<em>ICLR 2027</em><br>
+<a href="https://arxiv.org/pdf/2612.26308">[paper]</a> <a href="https://github.com/JoosenLi/FD-Gauss">[code]</a> <a href="https://www.youtube.com/watch?v=Wu0EPk1r2b4">[video]</a>
+</p>
+</div>
+
+<dialog class="publication-player" aria-label="FD-Gauss video">
+  <button type="button" class="publication-lightbox__close" aria-label="Close video">&times;</button>
+  <div class="publication-player__frame"></div>
+</dialog>
+<script>
+(() => {
+  // The YouTube player loads only after a click, so visitors who don't watch load nothing from YouTube.
+  const dialog = document.querySelector('.publication-player');
+  const frame = dialog.querySelector('.publication-player__frame');
+  document.querySelector('.publication-video').addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${event.currentTarget.dataset.video}?autoplay=1&rel=0`;
+    player.title = 'FD-Gauss video';
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.allowFullscreen = true;
+    frame.replaceChildren(player);
+    dialog.showModal();
+  });
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => frame.replaceChildren());
+})();
+</script>
 
 <div class="publication-feature">
 <a class="publication-poster" href="{{ '/images/DD-INR.png' | relative_url }}" aria-label="Enlarge the DD-INR poster" aria-haspopup="dialog">
