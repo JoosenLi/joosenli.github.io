@@ -1,0 +1,200 @@
+# Photo walls on the homepage. To add a photo: put the file in images/galleries/<wall>/ and add a line here.
+# location should end with the country name used on the footprint map, so the photo also appears in that country's album.
+# cover: true also uses the photo as a Life Dashboard card background; it needs a 960px-wide copy in images/galleries/covers/.
+lens:
+  title: "Lens Wall"
+  intro: "Light, water, flowers, mountains, and the quiet luck of looking twice."
+  altPrefix: "Photograph"
+  photos:
+    - { file: "/images/galleries/lens/lens-01.jpg", label: "Alpine Ridge", location: "The Alps", cover: true }
+    - { file: "/images/galleries/lens/lens-02.jpg", label: "Small Alpine Chapel", location: "The Alps" }
+    - { file: "/images/galleries/lens/lens-03.jpg", label: "Aegean Blue", location: "Aegean Sea, Greece" }
+    - { file: "/images/galleries/lens/lens-04.jpg", label: "Spring Blossoms", location: "Paris, France" }
+    - { file: "/images/galleries/lens/lens-05.jpg", label: "Coast From Above", location: "Barcelona, Spain" }
+    - { file: "/images/galleries/lens/lens-06.jpg", label: "Barcelona Seafront", location: "Barcelona, Spain", cover: true }
+    - { file: "/images/galleries/lens/lens-07.jpg", label: "Seaside Sunset", location: "Barcelona, Spain" }
+    - { file: "/images/galleries/lens/lens-08.jpg", label: "White Sand Lake", location: "Baisha Lake, Xinjiang, China" }
+    - { file: "/images/galleries/lens/lens-09.jpg", label: "Brittany Coast", location: "Brittany, France" }
+    - { file: "/images/galleries/lens/lens-10.jpg", label: "Paraglider Above the Sea", location: "Brittany, France" }
+    - { file: "/images/galleries/lens/lens-11.jpg", label: "Brittany Sunrise", location: "Brittany, France" }
+    - { file: "/images/galleries/lens/lens-12.jpg", label: "Sudden Rainbow", location: "France" }
+    - { file: "/images/galleries/lens/lens-13.jpg", label: "Spring Flowers", location: "France" }
+    - { file: "/images/galleries/lens/lens-14.jpg", label: "Parc de Sceaux", location: "Sceaux, France" }
+    - { file: "/images/galleries/lens/lens-15.jpg", label: "Chateau de Sceaux", location: "Sceaux, France" }
+    - { file: "/images/galleries/lens/lens-16.jpg", label: "Emerald Lake", location: "Qinghai, China" }
+    - { file: "/images/galleries/lens/lens-17.jpg", label: "Huizhou Coast", location: "Huizhou, Guangdong, China" }
+    - { file: "/images/galleries/lens/lens-18.jpg", label: "Blue Tears", location: "Dameisha, Shenzhen, China" }
+    - { file: "/images/galleries/lens/lens-19.jpg", label: "Malaga Evening", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-20.jpg", label: "Malaga Dusk", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-21.jpg", label: "Malaga Beach", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-22.jpg", label: "Malaga Sunset", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-23.jpg", label: "Nuremberg Street", location: "Nuremberg, Germany" }
+    - { file: "/images/galleries/lens/lens-24.jpg", label: "Pink Field", location: "Nuremberg, Germany" }
+    - { file: "/images/galleries/lens/lens-25.jpg", label: "Rainbow Mountains", location: "Zhangye Danxia, Gansu, China" }
+    - { file: "/images/galleries/lens/lens-26.jpg", label: "Danxia Ridges", location: "Zhangye Danxia, Gansu, China" }
+    - { file: "/images/galleries/lens/lens-27.jpg", label: "Danxia Layers", location: "Zhangye Danxia, Gansu, China" }
+    - { file: "/images/galleries/lens/lens-28.jpg", label: "Danxia Colors", location: "Zhangye Danxia, Gansu, China", cover: true }
+    - { file: "/images/galleries/lens/lens-29.jpg", label: "Qilian Mountains", location: "Qilian Mountains, Qinghai/Gansu, China" }
+    - { file: "/images/galleries/lens/lens-30.jpg", label: "Qilian Snow Peaks", location: "Qilian Mountains, China" }
+    - { file: "/images/galleries/lens/lens-31.jpg", label: "Qinghai Lake", location: "Qinghai, China" }
+    - { file: "/images/galleries/lens/lens-32.jpg", label: "Shenzhen Light", location: "Shenzhen, China" }
+    - { file: "/images/galleries/lens/lens-33.jpg", label: "Shuangyue Bay Sunset", location: "Huizhou, Guangdong, China" }
+    - { file: "/images/galleries/lens/lens-34.jpg", label: "Autumn at Sceaux", location: "Sceaux, France", cover: true }
+    - { file: "/images/galleries/lens/lens-35.jpg", label: "Sceaux Autumn Walk", location: "Sceaux, France" }
+    - { file: "/images/galleries/lens/lens-36.jpg", label: "Sceaux Autumn Trees", location: "Sceaux, France" }
+    - { file: "/images/galleries/lens/lens-37.jpg", label: "Wakhan Corridor", location: "Pamir Plateau, Xinjiang, China" }
+    - { file: "/images/galleries/lens/lens-38.jpg", label: "Malaga Coast", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-39.jpg", label: "Aegean Horizon", location: "Aegean Sea, Greece" }
+    - { file: "/images/galleries/lens/lens-40.jpg", label: "Sunrise From the Window", location: "In Flight" }
+    - { file: "/images/galleries/lens/lens-41.jpg", label: "Neuschwanstein", location: "Bavaria, Germany" }
+    - { file: "/images/galleries/lens/lens-42.jpg", label: "Yanqi Lake", location: "Beijing, China" }
+    - { file: "/images/galleries/lens/lens-43.jpg", label: "Yanqi Lake Shore", location: "Beijing, China" }
+    - { file: "/images/galleries/lens/lens-44.jpg", label: "Yanqi Lake Evening", location: "Beijing, China", cover: true }
+    - { file: "/images/galleries/lens/lens-45.jpg", label: "Early Spring Flowers", location: "France", cover: true }
+    - { file: "/images/galleries/lens/lens-46.jpg", label: "Safari Rhino", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-47.jpg", label: "Watchful Antelope", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-48.jpg", label: "Safari Antelope", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-49.jpg", label: "Curious Antelope", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-50.jpg", label: "Safari Giraffe", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-51.jpg", label: "African Eagle", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-52.jpg", label: "Cheetah", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-53.jpg", label: "African Rhino", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-54.jpg", label: "African Buffalo", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-55.jpg", label: "Springbok", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-56.jpg", label: "Zebra", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-57.jpg", label: "Lone Buffalo", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-58.jpg", label: "Tiny Wild Detail", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-59.jpg", label: "Green Wild Trail", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-60.jpg", label: "Green Wild Trail II", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-61.jpg", label: "Charming Africa", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-62.jpg", label: "Baboon", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-63.jpg", label: "Cape of Good Hope Seabird", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-64.jpg", label: "Endless Atlantic", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-65.jpg", label: "Happy Atlantic", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-66.jpg", label: "Free Atlantic", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-67.jpg", label: "Facing the Sea", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-68.jpg", label: "Camps Bay Portrait", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-69.jpg", label: "Camps Bay Portrait II", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-70.jpg", label: "Cape Town Sunset", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-71.jpg", label: "Whale", location: "Cape Town, South Africa" }
+travel:
+  title: "Roads Wall"
+  intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
+  altPrefix: "Travel photograph"
+  photos:
+    - { file: "/images/galleries/travel/travel-01.jpg", label: "Barcelona", location: "Barcelona, Spain" }
+    - { file: "/images/galleries/travel/travel-02.jpg", label: "Barcelona Afterglow", location: "Barcelona, Spain" }
+    - { file: "/images/galleries/travel/travel-03.jpg", label: "White Sand Lake", location: "Baisha Lake, Xinjiang, China", cover: true }
+    - { file: "/images/galleries/travel/travel-04.jpg", label: "German Alps", location: "Bavaria, Germany", cover: true }
+    - { file: "/images/galleries/travel/travel-05.jpg", label: "Snow Mountains Near Kashgar", location: "Kashgar Prefecture, Xinjiang, China" }
+    - { file: "/images/galleries/travel/travel-06.jpg", label: "Horse Ride Near Kashgar", location: "Kashgar, Xinjiang, China" }
+    - { file: "/images/galleries/travel/travel-07.jpg", label: "Malaga", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-21.jpg", label: "Malaga Beach", location: "Malaga, Spain" }
+    - { file: "/images/galleries/lens/lens-20.jpg", label: "Malaga Sunset", location: "Malaga, Spain" }
+    - { file: "/images/galleries/travel/travel-10.jpg", label: "Milan Cathedral", location: "Milan, Italy" }
+    - { file: "/images/galleries/travel/travel-11.jpg", label: "BMW Museum", location: "Munich, Germany" }
+    - { file: "/images/galleries/travel/travel-12.jpg", label: "Nuremberg Church", location: "Nuremberg, Germany" }
+    - { file: "/images/galleries/travel/travel-13.jpg", label: "Rainbow Mountains", location: "Zhangye Danxia, Gansu, China" }
+    - { file: "/images/galleries/travel/travel-14.jpg", label: "Qinhuangdao Wildlife Park", location: "Qinhuangdao, Hebei, China" }
+    - { file: "/images/galleries/travel/travel-15.jpg", label: "Desert Highway", location: "Northwest China", cover: true }
+    - { file: "/images/galleries/travel/travel-16.jpg", label: "Fireworks by the Bay", location: "Shuangyue Bay, Huizhou, China" }
+    - { file: "/images/galleries/travel/travel-17.jpg", label: "Tashkurgan", location: "Tashkurgan, Xinjiang, China" }
+    - { file: "/images/galleries/travel/travel-18.jpg", label: "Snow Peak Above Tashkurgan", location: "Tashkurgan, Xinjiang, China", cover: true }
+    - { file: "/images/galleries/travel/travel-19.jpg", label: "Tianjin", location: "Tianjin, China" }
+    - { file: "/images/galleries/travel/travel-20.jpg", label: "Wakhan Corridor", location: "Pamir Plateau, Xinjiang, China" }
+    - { file: "/images/galleries/lens/lens-38.jpg", label: "Malaga Coast", location: "Malaga, Spain" }
+    - { file: "/images/galleries/travel/travel-22.jpg", label: "Neuschwanstein and the Alps", location: "Bavaria, Germany" }
+    - { file: "/images/galleries/travel/travel-23.jpg", label: "Acropolis of Athens", location: "Athens, Greece" }
+    - { file: "/images/galleries/travel/travel-24.jpg", label: "University of Chinese Academy of Sciences", location: "Yanqi Lake, Beijing, China" }
+    - { file: "/images/galleries/travel/travel-25.jpg", label: "ISMRM 2026", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/travel/travel-26.jpg", label: "Bo-Kaap Colors", location: "Cape Town, South Africa", cover: true }
+    - { file: "/images/galleries/travel/travel-27.jpg", label: "Table Mountain", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/travel/travel-28.jpg", label: "Camps Bay", location: "Cape Town, South Africa", cover: true }
+    - { file: "/images/galleries/lens/lens-70.jpg", label: "Cape Town Sunset", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/travel/travel-30.jpg", label: "Driving to Cape Point", location: "Cape Peninsula, South Africa" }
+    - { file: "/images/galleries/travel/travel-31.jpg", label: "Cape of Good Hope", location: "Cape Peninsula, South Africa" }
+    - { file: "/images/galleries/travel/travel-32.jpg", label: "Atlantic at Cape Point", location: "Cape Peninsula, South Africa" }
+    - { file: "/images/galleries/lens/lens-63.jpg", label: "Cape of Good Hope Seabird", location: "Cape Peninsula, South Africa" }
+    - { file: "/images/galleries/travel/travel-34.jpg", label: "African Penguins", location: "Boulders Beach, South Africa" }
+    - { file: "/images/galleries/travel/travel-35.jpg", label: "Red-Eyed Penguin", location: "Boulders Beach, South Africa" }
+    - { file: "/images/galleries/travel/travel-36.jpg", label: "Swimming Penguin", location: "Boulders Beach, South Africa" }
+    - { file: "/images/galleries/travel/travel-37.jpg", label: "Atlantic Sunset", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-64.jpg", label: "Endless Atlantic", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-66.jpg", label: "Free Atlantic", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-65.jpg", label: "Happy Atlantic", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/travel/travel-41.jpg", label: "Whale Group", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-71.jpg", label: "Whale", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/travel/travel-43.jpg", label: "Atlantic Seafood Feast", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-46.jpg", label: "Safari Rhino", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-45.jpg", label: "Rhino Encounter", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-46.jpg", label: "Elephant Encounter", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-47.jpg", label: "Happy Safari", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-47.jpg", label: "Watchful Antelope", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-48.jpg", label: "Safari Antelope", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-49.jpg", label: "Curious Antelope", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-50.jpg", label: "Safari Giraffe", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-52.jpg", label: "Cheetah", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-56.jpg", label: "Zebra", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-54.jpg", label: "African Buffalo", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-57.jpg", label: "Lone Buffalo", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-55.jpg", label: "Springbok", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-57.jpg", label: "Ostrich Courtship", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-51.jpg", label: "African Eagle", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-59.jpg", label: "The Ugly Five", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-60.jpg", label: "Rock Hyrax", location: "Table Mountain, South Africa" }
+    - { file: "/images/galleries/travel/travel-61.jpg", label: "Roadside Baboon", location: "South Africa" }
+    - { file: "/images/galleries/lens/lens-62.jpg", label: "Baboon", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-63.jpg", label: "Dassie on Table Mountain", location: "Table Mountain, South Africa" }
+    - { file: "/images/galleries/lens/lens-68.jpg", label: "Camps Bay Portrait", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-69.jpg", label: "Camps Bay Portrait II", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-67.jpg", label: "Facing the Sea", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-61.jpg", label: "Charming Africa", location: "South Africa" }
+kitchen:
+  title: "Kitchen Wall"
+  intro: "Small experiments, big appetite, and a table that is better when shared."
+  altPrefix: "Homemade dish"
+  photos:
+    - { file: "/images/galleries/kitchen/kitchen-01.jpg", label: "Crispy Pan-Fried Dumplings", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-02.jpg", label: "Big Plate Chicken", location: "Home Kitchen", cover: true }
+    - { file: "/images/galleries/kitchen/kitchen-03.jpg", label: "Braised Noodles with Green Beans", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-04.jpg", label: "Tomato Potato Beef Brisket", location: "Home Kitchen", cover: true }
+    - { file: "/images/galleries/kitchen/kitchen-05.jpg", label: "Dry-Pot Cabbage", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-06.jpg", label: "Braised Pork Ribs", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-07.jpg", label: "Braised Pork Belly", location: "Home Kitchen", cover: true }
+    - { file: "/images/galleries/kitchen/kitchen-08.jpg", label: "Twice-Cooked Pork", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-09.jpg", label: "Homemade Wrap", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-10.jpg", label: "Street-Style Fried Rice", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-11.jpg", label: "Street-Style Fried Noodles", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-12.jpg", label: "Spicy Tomato Beef", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-13.jpg", label: "Chili Pork Stir-Fry", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-14.jpg", label: "Milk Egg Pancake", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-15.jpg", label: "Tomato Noodle Soup", location: "Home Kitchen", cover: true }
+    - { file: "/images/galleries/kitchen/kitchen-16.jpg", label: "Celery Beef", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-17.jpg", label: "Lava Toast", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-18.jpg", label: "Sichuan Boiled Pork", location: "Home Kitchen", cover: true }
+    - { file: "/images/galleries/kitchen/kitchen-19.jpg", label: "Hot and Sour Cabbage", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-20.jpg", label: "Stir-Fried Beef", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-21.jpg", label: "Homemade Crispy Rice", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-22.jpg", label: "Homemade Pan-Fried Buns", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-23.jpg", label: "Lemon Pan-Fried Chicken", location: "Home Kitchen", cover: true }
+    - { file: "/images/galleries/kitchen/kitchen-24.jpg", label: "Thai Spicy Shrimp", location: "Home Kitchen" }
+run:
+  title: "Running Wall"
+  intro: "Race mornings, group runs, and the rhythm of long roads."
+  altPrefix: "Running moment"
+  photos:
+    - { file: "/images/galleries/run/run-01.jpg", label: "Hometown Run", location: "Hometown, China", cover: true }
+    - { file: "/images/galleries/run/run-02.jpg", label: "Nanshan Half Marathon", location: "Nanshan, Shenzhen, China" }
+    - { file: "/images/galleries/run/run-03.jpg", label: "Nanshan Marathon", location: "Nanshan, Shenzhen, China" }
+    - { file: "/images/galleries/run/run-04.jpg", label: "Nanshan Marathon Finish", location: "Nanshan, Shenzhen, China" }
+    - { file: "/images/galleries/run/run-05.jpg", label: "Nanshan Marathon Day", location: "Nanshan, Shenzhen, China" }
+    - { file: "/images/galleries/run/run-06.jpg", label: "Running Club Visit", location: "Nankai University, Tianjin, China" }
+    - { file: "/images/galleries/run/run-07.jpg", label: "Running Club Outing", location: "Tianjin, China" }
+    - { file: "/images/galleries/run/run-08.jpg", label: "Qinhuangdao Marathon", location: "Qinhuangdao, Hebei, China" }
+    - { file: "/images/galleries/run/run-09.jpg", label: "Tsinghua Long Run Festival", location: "Tsinghua University, Beijing, China", cover: true }
+    - { file: "/images/galleries/run/run-10.jpg", label: "Qingyuan Marathon", location: "Qingyuan, Guangdong, China" }
+    - { file: "/images/galleries/run/run-11.jpg", label: "Shenzhen Marathon", location: "Shenzhen, China" }
+    - { file: "/images/galleries/run/run-12.jpg", label: "Yanqi Lake Run", location: "Yanqi Lake, Beijing, China", cover: true }
+    - { file: "/images/galleries/run/run-13.jpg", label: "Yanqi Lake Running Club", location: "Yanqi Lake, Beijing, China" }
+    - { file: "/images/galleries/run/run-14.jpg", label: "Yanqi Lake Group Run", location: "Yanqi Lake, Beijing, China", cover: true }
+    - { file: "/images/galleries/run/run-15.jpg", label: "Yanqi Lake Training", location: "Yanqi Lake, Beijing, China", cover: true }

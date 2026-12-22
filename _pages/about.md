@@ -45,6 +45,8 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
   </details>
   <div class="life-dashboard__grid">
     <button class="life-card life-card--button life-gallery__open" type="button" data-gallery="lens" aria-haspopup="dialog" aria-controls="life-gallery">
+      {% assign cover = site.data.galleries.lens.photos | where: "cover", true | first %}
+      <span class="life-card__photos" aria-hidden="true"><img src="{{ cover.file | split: '/' | last | prepend: '/images/galleries/covers/' }}" alt=""></span>
       <span class="life-card__icon" aria-hidden="true">📷</span>
       <span class="life-card__title">Lens</span>
       <span class="life-card__hint">light, details, quiet moments</span>
@@ -52,6 +54,8 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <span class="life-card__ref">Open photo wall</span>
     </button>
     <button class="life-card life-card--button life-gallery__open" type="button" data-gallery="travel" aria-haspopup="dialog" aria-controls="life-gallery">
+      {% assign cover = site.data.galleries.travel.photos | where: "cover", true | first %}
+      <span class="life-card__photos" aria-hidden="true"><img src="{{ cover.file | split: '/' | last | prepend: '/images/galleries/covers/' }}" alt=""></span>
       <span class="life-card__icon" aria-hidden="true">🚗</span>
       <span class="life-card__title">Roads</span>
       <span class="life-card__hint">travel, trains, open air</span>
@@ -59,6 +63,8 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <span class="life-card__ref">Open photo wall</span>
     </button>
     <button class="life-card life-card--button life-gallery__open" type="button" data-gallery="kitchen" aria-haspopup="dialog" aria-controls="life-gallery">
+      {% assign cover = site.data.galleries.kitchen.photos | where: "cover", true | first %}
+      <span class="life-card__photos" aria-hidden="true"><img src="{{ cover.file | split: '/' | last | prepend: '/images/galleries/covers/' }}" alt=""></span>
       <span class="life-card__icon" aria-hidden="true">🍳</span>
       <span class="life-card__title">Kitchen</span>
       <span class="life-card__hint">small experiments, big appetite</span>
@@ -66,6 +72,8 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <span class="life-card__ref">Open photo wall</span>
     </button>
     <button class="life-card life-card--button life-gallery__open" type="button" data-gallery="run" aria-haspopup="dialog" aria-controls="life-gallery">
+      {% assign cover = site.data.galleries.run.photos | where: "cover", true | first %}
+      <span class="life-card__photos" aria-hidden="true"><img src="{{ cover.file | split: '/' | last | prepend: '/images/galleries/covers/' }}" alt=""></span>
       <span class="life-card__icon" aria-hidden="true">🏃</span>
       <span class="life-card__title">Running</span>
       <span class="life-card__hint">rhythm, breath, distance</span>
@@ -97,213 +105,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 
 <script>
   (function () {
-    const galleries = {
-      run: {
-        title: "Running Wall",
-        intro: "Race mornings, group runs, and the rhythm of long roads.",
-        altPrefix: "Running moment",
-        photos: [
-          { file: "/images/galleries/run/run-01.jpg", label: "Hometown Run", location: "Hometown, China" },
-          { file: "/images/galleries/run/run-02.jpg", label: "Nanshan Half Marathon", location: "Nanshan, Shenzhen, China" },
-          { file: "/images/galleries/run/run-03.jpg", label: "Nanshan Marathon", location: "Nanshan, Shenzhen, China" },
-          { file: "/images/galleries/run/run-04.jpg", label: "Nanshan Marathon Finish", location: "Nanshan, Shenzhen, China" },
-          { file: "/images/galleries/run/run-05.jpg", label: "Nanshan Marathon Day", location: "Nanshan, Shenzhen, China" },
-          { file: "/images/galleries/run/run-06.jpg", label: "Running Club Visit", location: "Nankai University, Tianjin, China" },
-          { file: "/images/galleries/run/run-07.jpg", label: "Running Club Outing", location: "Tianjin, China" },
-          { file: "/images/galleries/run/run-08.jpg", label: "Qinhuangdao Marathon", location: "Qinhuangdao, Hebei, China" },
-          { file: "/images/galleries/run/run-09.jpg", label: "Tsinghua Long Run Festival", location: "Tsinghua University, Beijing, China" },
-          { file: "/images/galleries/run/run-10.jpg", label: "Qingyuan Marathon", location: "Qingyuan, Guangdong, China" },
-          { file: "/images/galleries/run/run-11.jpg", label: "Shenzhen Marathon", location: "Shenzhen, China" },
-          { file: "/images/galleries/run/run-12.jpg", label: "Yanqi Lake Run", location: "Yanqi Lake, Beijing, China" },
-          { file: "/images/galleries/run/run-13.jpg", label: "Yanqi Lake Running Club", location: "Yanqi Lake, Beijing, China" },
-          { file: "/images/galleries/run/run-14.jpg", label: "Yanqi Lake Group Run", location: "Yanqi Lake, Beijing, China" },
-          { file: "/images/galleries/run/run-15.jpg", label: "Yanqi Lake Training", location: "Yanqi Lake, Beijing, China" }
-        ]
-      },
-      kitchen: {
-        title: "Kitchen Wall",
-        intro: "Small experiments, big appetite, and a table that is better when shared.",
-        altPrefix: "Homemade dish",
-        photos: [
-          { file: "/images/galleries/kitchen/kitchen-01.jpg", label: "Crispy Pan-Fried Dumplings", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-02.jpg", label: "Big Plate Chicken", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-03.jpg", label: "Braised Noodles with Green Beans", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-04.jpg", label: "Tomato Potato Beef Brisket", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-05.jpg", label: "Dry-Pot Cabbage", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-06.jpg", label: "Braised Pork Ribs", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-07.jpg", label: "Braised Pork Belly", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-08.jpg", label: "Twice-Cooked Pork", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-09.jpg", label: "Homemade Wrap", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-10.jpg", label: "Street-Style Fried Rice", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-11.jpg", label: "Street-Style Fried Noodles", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-12.jpg", label: "Spicy Tomato Beef", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-13.jpg", label: "Chili Pork Stir-Fry", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-14.jpg", label: "Milk Egg Pancake", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-15.jpg", label: "Tomato Noodle Soup", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-16.jpg", label: "Celery Beef", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-17.jpg", label: "Lava Toast", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-18.jpg", label: "Sichuan Boiled Pork", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-19.jpg", label: "Hot and Sour Cabbage", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-20.jpg", label: "Stir-Fried Beef", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-21.jpg", label: "Homemade Crispy Rice", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-22.jpg", label: "Homemade Pan-Fried Buns", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-23.jpg", label: "Lemon Pan-Fried Chicken", location: "Home Kitchen" },
-          { file: "/images/galleries/kitchen/kitchen-24.jpg", label: "Thai Spicy Shrimp", location: "Home Kitchen" }
-        ]
-      },
-      lens: {
-        title: "Lens Wall",
-        intro: "Light, water, flowers, mountains, and the quiet luck of looking twice.",
-        altPrefix: "Photograph",
-        photos: [
-          { file: "/images/galleries/lens/lens-01.jpg", label: "Alpine Ridge", location: "The Alps" },
-          { file: "/images/galleries/lens/lens-02.jpg", label: "Small Alpine Chapel", location: "The Alps" },
-          { file: "/images/galleries/lens/lens-03.jpg", label: "Aegean Blue", location: "Aegean Sea, Greece" },
-          { file: "/images/galleries/lens/lens-04.jpg", label: "Spring Blossoms", location: "Paris, France" },
-          { file: "/images/galleries/lens/lens-05.jpg", label: "Coast From Above", location: "Barcelona, Spain" },
-          { file: "/images/galleries/lens/lens-06.jpg", label: "Barcelona Seafront", location: "Barcelona, Spain" },
-          { file: "/images/galleries/lens/lens-07.jpg", label: "Seaside Sunset", location: "Barcelona, Spain" },
-          { file: "/images/galleries/lens/lens-08.jpg", label: "White Sand Lake", location: "Baisha Lake, Xinjiang, China" },
-          { file: "/images/galleries/lens/lens-09.jpg", label: "Brittany Coast", location: "Brittany, France" },
-          { file: "/images/galleries/lens/lens-10.jpg", label: "Paraglider Above the Sea", location: "Brittany, France" },
-          { file: "/images/galleries/lens/lens-11.jpg", label: "Brittany Sunrise", location: "Brittany, France" },
-          { file: "/images/galleries/lens/lens-12.jpg", label: "Sudden Rainbow", location: "France" },
-          { file: "/images/galleries/lens/lens-13.jpg", label: "Spring Flowers", location: "France" },
-          { file: "/images/galleries/lens/lens-14.jpg", label: "Parc de Sceaux", location: "Sceaux, France" },
-          { file: "/images/galleries/lens/lens-15.jpg", label: "Chateau de Sceaux", location: "Sceaux, France" },
-          { file: "/images/galleries/lens/lens-16.jpg", label: "Emerald Lake", location: "Qinghai, China" },
-          { file: "/images/galleries/lens/lens-17.jpg", label: "Huizhou Coast", location: "Huizhou, Guangdong, China" },
-          { file: "/images/galleries/lens/lens-18.jpg", label: "Blue Tears", location: "Dameisha, Shenzhen, China" },
-          { file: "/images/galleries/lens/lens-19.jpg", label: "Malaga Evening", location: "Malaga, Spain" },
-          { file: "/images/galleries/lens/lens-20.jpg", label: "Malaga Dusk", location: "Malaga, Spain" },
-          { file: "/images/galleries/lens/lens-21.jpg", label: "Malaga Beach", location: "Malaga, Spain" },
-          { file: "/images/galleries/lens/lens-22.jpg", label: "Malaga Sunset", location: "Malaga, Spain" },
-          { file: "/images/galleries/lens/lens-23.jpg", label: "Nuremberg Street", location: "Nuremberg, Germany" },
-          { file: "/images/galleries/lens/lens-24.jpg", label: "Pink Field", location: "Nuremberg, Germany" },
-          { file: "/images/galleries/lens/lens-25.jpg", label: "Rainbow Mountains", location: "Zhangye Danxia, Gansu, China" },
-          { file: "/images/galleries/lens/lens-26.jpg", label: "Danxia Ridges", location: "Zhangye Danxia, Gansu, China" },
-          { file: "/images/galleries/lens/lens-27.jpg", label: "Danxia Layers", location: "Zhangye Danxia, Gansu, China" },
-          { file: "/images/galleries/lens/lens-28.jpg", label: "Danxia Colors", location: "Zhangye Danxia, Gansu, China" },
-          { file: "/images/galleries/lens/lens-29.jpg", label: "Qilian Mountains", location: "Qilian Mountains, Qinghai/Gansu, China" },
-          { file: "/images/galleries/lens/lens-30.jpg", label: "Qilian Snow Peaks", location: "Qilian Mountains, China" },
-          { file: "/images/galleries/lens/lens-31.jpg", label: "Qinghai Lake", location: "Qinghai, China" },
-          { file: "/images/galleries/lens/lens-32.jpg", label: "Shenzhen Light", location: "Shenzhen, China" },
-          { file: "/images/galleries/lens/lens-33.jpg", label: "Shuangyue Bay Sunset", location: "Huizhou, Guangdong, China" },
-          { file: "/images/galleries/lens/lens-34.jpg", label: "Autumn at Sceaux", location: "Sceaux, France" },
-          { file: "/images/galleries/lens/lens-35.jpg", label: "Sceaux Autumn Walk", location: "Sceaux, France" },
-          { file: "/images/galleries/lens/lens-36.jpg", label: "Sceaux Autumn Trees", location: "Sceaux, France" },
-          { file: "/images/galleries/lens/lens-37.jpg", label: "Wakhan Corridor", location: "Pamir Plateau, Xinjiang, China" },
-          { file: "/images/galleries/lens/lens-38.jpg", label: "Malaga Coast", location: "Malaga, Spain" },
-          { file: "/images/galleries/lens/lens-39.jpg", label: "Aegean Horizon", location: "Aegean Sea, Greece" },
-          { file: "/images/galleries/lens/lens-40.jpg", label: "Sunrise From the Window", location: "In Flight" },
-          { file: "/images/galleries/lens/lens-41.jpg", label: "Neuschwanstein", location: "Bavaria, Germany" },
-          { file: "/images/galleries/lens/lens-42.jpg", label: "Yanqi Lake", location: "Beijing, China" },
-          { file: "/images/galleries/lens/lens-43.jpg", label: "Yanqi Lake Shore", location: "Beijing, China" },
-          { file: "/images/galleries/lens/lens-44.jpg", label: "Yanqi Lake Evening", location: "Beijing, China" },
-          { file: "/images/galleries/lens/lens-45.jpg", label: "Early Spring Flowers", location: "France" },
-          { file: "/images/galleries/lens/lens-46.jpg", label: "Safari Rhino", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-47.jpg", label: "Watchful Antelope", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-48.jpg", label: "Safari Antelope", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-49.jpg", label: "Curious Antelope", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-50.jpg", label: "Safari Giraffe", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-51.jpg", label: "African Eagle", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-52.jpg", label: "Cheetah", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-53.jpg", label: "African Rhino", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-54.jpg", label: "African Buffalo", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-55.jpg", label: "Springbok", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-56.jpg", label: "Zebra", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-57.jpg", label: "Lone Buffalo", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-58.jpg", label: "Tiny Wild Detail", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-59.jpg", label: "Green Wild Trail", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-60.jpg", label: "Green Wild Trail II", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-61.jpg", label: "Charming Africa", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-62.jpg", label: "Baboon", location: "South Africa" },
-          { file: "/images/galleries/lens/lens-63.jpg", label: "Cape of Good Hope Seabird", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-64.jpg", label: "Endless Pacific", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-65.jpg", label: "Happy Pacific", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-66.jpg", label: "Free Pacific", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-67.jpg", label: "Facing the Sea", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-68.jpg", label: "Camps Bay Portrait", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-69.jpg", label: "Camps Bay Portrait II", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-70.jpg", label: "Cape Town Sunset", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/lens/lens-71.jpg", label: "Whale", location: "Cape Town, South Africa" }
-        ]
-      },
-      travel: {
-        title: "Roads Wall",
-        intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them.",
-        altPrefix: "Travel photograph",
-        photos: [
-          { file: "/images/galleries/travel/travel-01.jpg", label: "Barcelona", location: "Barcelona, Spain" },
-          { file: "/images/galleries/travel/travel-02.jpg", label: "Barcelona Afterglow", location: "Barcelona, Spain" },
-          { file: "/images/galleries/travel/travel-03.jpg", label: "White Sand Lake", location: "Baisha Lake, Xinjiang, China" },
-          { file: "/images/galleries/travel/travel-04.jpg", label: "German Alps", location: "Bavaria, Germany" },
-          { file: "/images/galleries/travel/travel-05.jpg", label: "Snow Mountains Near Kashgar", location: "Kashgar Prefecture, Xinjiang, China" },
-          { file: "/images/galleries/travel/travel-06.jpg", label: "Horse Ride Near Kashgar", location: "Kashgar, Xinjiang, China" },
-          { file: "/images/galleries/travel/travel-07.jpg", label: "Malaga", location: "Malaga, Spain" },
-          { file: "/images/galleries/travel/travel-08.jpg", label: "Malaga Beach", location: "Malaga, Spain" },
-          { file: "/images/galleries/travel/travel-09.jpg", label: "Malaga Sunset", location: "Malaga, Spain" },
-          { file: "/images/galleries/travel/travel-10.jpg", label: "Milan Cathedral", location: "Milan, Italy" },
-          { file: "/images/galleries/travel/travel-11.jpg", label: "BMW Museum", location: "Munich, Germany" },
-          { file: "/images/galleries/travel/travel-12.jpg", label: "Nuremberg Church", location: "Nuremberg, Germany" },
-          { file: "/images/galleries/travel/travel-13.jpg", label: "Rainbow Mountains", location: "Zhangye Danxia, Gansu, China" },
-          { file: "/images/galleries/travel/travel-14.jpg", label: "Qinhuangdao Wildlife Park", location: "Qinhuangdao, Hebei, China" },
-          { file: "/images/galleries/travel/travel-15.jpg", label: "Desert Highway", location: "Northwest China" },
-          { file: "/images/galleries/travel/travel-16.jpg", label: "Fireworks by the Bay", location: "Shuangyue Bay, Huizhou, China" },
-          { file: "/images/galleries/travel/travel-17.jpg", label: "Tashkurgan", location: "Tashkurgan, Xinjiang, China" },
-          { file: "/images/galleries/travel/travel-18.jpg", label: "Snow Peak Above Tashkurgan", location: "Tashkurgan, Xinjiang, China" },
-          { file: "/images/galleries/travel/travel-19.jpg", label: "Tianjin", location: "Tianjin, China" },
-          { file: "/images/galleries/travel/travel-20.jpg", label: "Wakhan Corridor", location: "Pamir Plateau, Xinjiang, China" },
-          { file: "/images/galleries/travel/travel-21.jpg", label: "Malaga Coast", location: "Malaga, Spain" },
-          { file: "/images/galleries/travel/travel-22.jpg", label: "Neuschwanstein and the Alps", location: "Bavaria, Germany" },
-          { file: "/images/galleries/travel/travel-23.jpg", label: "Acropolis of Athens", location: "Athens, Greece" },
-          { file: "/images/galleries/travel/travel-24.jpg", label: "University of Chinese Academy of Sciences", location: "Yanqi Lake, Beijing, China" },
-          { file: "/images/galleries/travel/travel-25.jpg", label: "ISMRM 2026", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-26.jpg", label: "Bo-Kaap Colors", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-27.jpg", label: "Table Mountain", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-28.jpg", label: "Camps Bay", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-29.jpg", label: "Cape Town Sunset", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-30.jpg", label: "Driving to Cape Point", location: "Cape Peninsula, South Africa" },
-          { file: "/images/galleries/travel/travel-31.jpg", label: "Cape of Good Hope", location: "Cape Peninsula, South Africa" },
-          { file: "/images/galleries/travel/travel-32.jpg", label: "Pacific at Cape Point", location: "Cape Peninsula, South Africa" },
-          { file: "/images/galleries/travel/travel-33.jpg", label: "Cape of Good Hope Seabird", location: "Cape Peninsula, South Africa" },
-          { file: "/images/galleries/travel/travel-34.jpg", label: "African Penguins", location: "Boulders Beach, South Africa" },
-          { file: "/images/galleries/travel/travel-35.jpg", label: "Red-Eyed Penguin", location: "Boulders Beach, South Africa" },
-          { file: "/images/galleries/travel/travel-36.jpg", label: "Swimming Penguin", location: "Boulders Beach, South Africa" },
-          { file: "/images/galleries/travel/travel-37.jpg", label: "Pacific Sunset", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-38.jpg", label: "Endless Pacific", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-39.jpg", label: "Free Pacific", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-40.jpg", label: "Happy Pacific", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-41.jpg", label: "Whale Group", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-42.jpg", label: "Whale", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-43.jpg", label: "Pacific Seafood Feast", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-44.jpg", label: "Safari Rhino", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-45.jpg", label: "Rhino Encounter", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-46.jpg", label: "Elephant Encounter", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-47.jpg", label: "Happy Safari", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-48.jpg", label: "Watchful Antelope", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-49.jpg", label: "Safari Antelope", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-50.jpg", label: "Curious Antelope", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-51.jpg", label: "Safari Giraffe", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-52.jpg", label: "Cheetah", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-53.jpg", label: "Zebra", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-54.jpg", label: "African Buffalo", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-55.jpg", label: "Lone Buffalo", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-56.jpg", label: "Springbok", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-57.jpg", label: "Ostrich Courtship", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-58.jpg", label: "African Eagle", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-59.jpg", label: "The Ugly Five", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-60.jpg", label: "Rock Hyrax", location: "Table Mountain, South Africa" },
-          { file: "/images/galleries/travel/travel-61.jpg", label: "Roadside Baboon", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-62.jpg", label: "Baboon", location: "South Africa" },
-          { file: "/images/galleries/travel/travel-63.jpg", label: "Dassie on Table Mountain", location: "Table Mountain, South Africa" },
-          { file: "/images/galleries/travel/travel-64.jpg", label: "Camps Bay Portrait", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-65.jpg", label: "Camps Bay Portrait II", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-66.jpg", label: "Facing the Sea", location: "Cape Town, South Africa" },
-          { file: "/images/galleries/travel/travel-67.jpg", label: "Charming Africa", location: "South Africa" }
-        ]
-      }
-    };
+    const galleries = {{ site.data.galleries | jsonify }};
 
     const dialog = document.getElementById("life-gallery");
     if (!dialog) return;
@@ -343,9 +145,12 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     }
 
     function renderPhotos(gallery) {
-      const layout = layouts[Math.floor(Math.random() * layouts.length)];
+      const count = Math.min(gallery.photos.length, slotCount);
+      const layout = count < slotCount ? "layout-few" : layouts[Math.floor(Math.random() * layouts.length)];
       const selectedPhotos = shuffledPhotos(gallery.photos).slice(0, slotCount);
       wall.className = "kitchen-gallery__photos " + layout;
+      wall.style.setProperty("--cols", count <= 3 ? count : Math.ceil(count / 2));
+      wall.style.setProperty("--cols-narrow", Math.min(count, 2));
       wall.innerHTML = selectedPhotos.map(function (photo, index) {
         return [
           '<figure class="kitchen-photo kitchen-photo--' + index + '" style="--i:' + index + '" data-paused="false" data-photo-index="' + index + '">',
@@ -488,7 +293,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     }
 
     function startRotation() {
-      if (timer) return;
+      if (timer || !activeGallery || activeGallery.photos.length <= slotCount) return;
       timer = window.setInterval(rotatePhotos, swapMs);
     }
 
@@ -498,21 +303,24 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       timer = null;
     }
 
+    function openGallery(gallery) {
+      stopRotation();
+      activeGallery = gallery;
+      title.textContent = gallery.title;
+      intro.textContent = gallery.intro;
+      renderPhotos(gallery);
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+      startRotation();
+    }
+
     openButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         const gallery = galleries[button.dataset.gallery];
-        if (!gallery) return;
-        stopRotation();
-        activeGallery = gallery;
-        title.textContent = gallery.title;
-        intro.textContent = gallery.intro;
-        renderPhotos(gallery);
-        if (typeof dialog.showModal === "function") {
-          dialog.showModal();
-        } else {
-          dialog.setAttribute("open", "");
-        }
-        startRotation();
+        if (gallery) openGallery(gallery);
       });
     });
 
@@ -541,6 +349,99 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       closeViewer();
       stopRotation();
     });
+
+    // Life Dashboard: fade one card at a time to its next cover photo.
+    function startCovers() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const dashboard = document.querySelector(".life-dashboard__grid");
+      const cards = Array.prototype.map.call(openButtons, function (button) {
+        return {
+          button: button,
+          frame: button.querySelector(".life-card__photos"),
+          covers: galleries[button.dataset.gallery].photos.filter(function (photo) { return photo.cover; }),
+          index: 0
+        };
+      });
+      let turn = 0;
+      let visible = false;
+
+      new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].isIntersecting;
+      }).observe(dashboard);
+
+      window.setInterval(function () {
+        if (!visible || document.hidden || dialog.open) return;
+        const card = cards[turn];
+        turn = (turn + 1) % cards.length;
+        if (card.covers.length < 2 || card.button.matches(":hover, :focus-visible")) return;
+        card.index = (card.index + 1) % card.covers.length;
+        const next = new Image();
+        next.alt = "";
+        next.className = "is-entering";
+        next.onload = function () {
+          card.frame.appendChild(next);
+          next.getBoundingClientRect();
+          next.classList.remove("is-entering");
+          window.setTimeout(function () {
+            while (card.frame.firstElementChild !== next) card.frame.firstElementChild.remove();
+          }, 1400);
+        };
+        next.src = "/images/galleries/covers/" + card.covers[card.index].file.split("/").pop();
+      }, 2500);
+    }
+
+    // Footprint map: photos whose location ends with a pin's country open as that country's album.
+    function linkMap() {
+      const albums = document.querySelector(".connect-map__albums");
+      const seen = {};
+      const photos = [].concat(galleries.travel.photos, galleries.lens.photos, galleries.run.photos)
+        .filter(function (photo) {
+          if (seen[photo.file]) return false;
+          seen[photo.file] = true;
+          return true;
+        });
+
+      Array.prototype.map.call(document.querySelectorAll(".connect-map__marker"), function (marker) {
+        const country = marker.dataset.label;
+        return {
+          marker: marker,
+          country: country,
+          photos: photos.filter(function (photo) { return photo.location.endsWith(country); })
+        };
+      }).filter(function (album) {
+        return album.photos.length;
+      }).sort(function (a, b) {
+        return b.photos.length - a.photos.length;
+      }).forEach(function (album) {
+        const total = album.photos.length + (album.photos.length === 1 ? " photo" : " photos");
+        const open = function () {
+          openGallery({
+            title: album.country,
+            intro: total + ". Click one to enlarge.",
+            altPrefix: "Photograph",
+            photos: album.photos
+          });
+        };
+        album.marker.classList.add("connect-map__marker--album");
+        album.marker.dataset.note += " · " + total;
+        album.marker.addEventListener("click", open);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = album.country + " ";
+        button.setAttribute("aria-label", album.country + ", " + total);
+        button.setAttribute("aria-haspopup", "dialog");
+        const number = document.createElement("small");
+        number.textContent = album.photos.length;
+        button.appendChild(number);
+        button.addEventListener("click", open);
+        albums.appendChild(button);
+        albums.hidden = false;
+      });
+    }
+
+    startCovers();
+    document.addEventListener("DOMContentLoaded", linkMap);
   }());
 </script>
 
@@ -556,7 +457,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <time datetime="2026-12">2026.12</time>
       <h2>FD-Gauss accepted to ICLR 2027</h2>
       <p><strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong> was accepted by <strong>ICLR 2027</strong>. It fits continuous Gaussians directly to raw k-space, with no grid, NUFFT, or rasterization.</p>
-      <a href="https://hal.science/hal-05911815">Paper</a>
+      <a href="https://arxiv.org/pdf/2612.26308">Paper</a>
       <a href="https://github.com/JoosenLi/FD-Gauss">Code</a>
     </article>
 
@@ -564,16 +465,20 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <span class="news-card__tag">Paper Acceptance</span>
       <time datetime="2026-05">2026.05</time>
       <h2>Submission early accepted to MICCAI 2026</h2>
-      <p><strong>DD-INR: Dynamics-Driven Implicit Neural Representation for Accelerated Whole-Brain Functional MRI Reconstruction</strong> was early accepted by <strong>MICCAI 2026</strong> (top 9%). See you in <strong>Strasbourg</strong>.</p>
+      <p><strong>DD-INR: Dynamics-Driven Implicit Neural Representation for Accelerated Whole-Brain Functional MRI Reconstruction</strong> was early accepted by <strong>MICCAI 2026</strong> (top 9%).</p>
       <a href="https://papers.miccai.org/miccai-2026/paper/2792_paper.pdf">Paper</a>
       <a href="http://github.com/JoosenLi/DD-INR">Code</a>
     </article>
 
-    <article class="news-card">
+    {% comment %}
+      Events: set data-event-start / data-event-end and wrap the verb in <span data-past="attended">will attend</span>.
+      The card is tagged "Upcoming", then "Happening now", and moves to Earlier Updates the day after it ends.
+    {% endcomment %}
+    <article class="news-card" data-event-start="2026-08-31" data-event-end="2026-09-04">
       <span class="news-card__tag">Workshop</span>
       <time datetime="2026-08">2026.08</time>
       <h2>AIDAS and ADAC Workshops in Cologne</h2>
-      <p>I will attend the <strong>AIDAS Workshop</strong> and <strong>ADAC Workshop</strong> in <strong>Cologne</strong> from <strong>August 31–September 4</strong>.</p>
+      <p>I <span data-past="attended">will attend</span> the <strong>AIDAS Workshop</strong> and <strong>ADAC Workshop</strong> in <strong>Cologne</strong> from <strong>August 31–September 4</strong>.</p>
       <a href="https://adac.ornl.gov/19th-adac-symposium-workshop-august-31-september-3-2026/">ADAC workshop</a>
     </article>
 
@@ -621,11 +526,56 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
   </details>
 </section>
 
+<script>
+  (function () {
+    const board = document.querySelector(".news-board");
+    const timeline = board.querySelector(".news-timeline");
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(function (part) {
+      return String(part).padStart(2, "0");
+    }).join("-");
+
+    function archive(card) {
+      const time = card.querySelector("time");
+      const item = document.createElement("li");
+      const text = document.createElement("span");
+      card.querySelectorAll("[data-past]").forEach(function (verb) {
+        verb.replaceWith(verb.dataset.past);
+      });
+      text.append.apply(text, card.querySelector("p").childNodes);
+      card.querySelectorAll(":scope > a").forEach(function (link) {
+        link.textContent = "[" + link.textContent + "]";
+        text.append(" ", link);
+      });
+      item.append(time, text);
+      const older = Array.prototype.find.call(timeline.children, function (other) {
+        return other.querySelector("time").getAttribute("datetime") <= time.getAttribute("datetime");
+      });
+      timeline.insertBefore(item, older || null);
+      card.remove();
+    }
+
+    board.querySelectorAll(".news-card[data-event-end]").forEach(function (card) {
+      if (today > card.dataset.eventEnd) {
+        archive(card);
+      } else {
+        const tag = card.querySelector(".news-card__tag");
+        tag.textContent = (today < card.dataset.eventStart ? "Upcoming · " : "Happening now · ") + tag.textContent;
+      }
+    });
+    board.querySelector(".news-board__archive summary span:last-child").textContent = timeline.children.length + " items";
+  }());
+</script>
+
 ---
 
 # 📝 Publications
 
 ### MR Imaging
+
+**Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction**  
+**Qiaoxin Li**, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu  
+*ICLR 2027* [[paper]](https://arxiv.org/pdf/2612.26308) [[code]](https://github.com/JoosenLi/FD-Gauss)
 
 <div class="publication-feature">
 <a class="publication-poster" href="{{ '/images/DD-INR.png' | relative_url }}" aria-label="Enlarge the DD-INR poster" aria-haspopup="dialog">
@@ -761,6 +711,9 @@ Thesis:
     <span class="connect-map__marker connect-map__marker--visited" style="--x: 48.0%; --y: 46.3%;" data-label="Tunisia" data-note="visited"></span>
     <span class="connect-map__marker connect-map__marker--visited" style="--x: 51.2%; --y: 76.5%;" data-label="South Africa" data-note="visited"></span>
     <span class="connect-map__marker connect-map__marker--visited" style="--x: 13.2%; --y: 30.4%;" data-label="United States" data-note="visited"></span>
+  </div>
+  <div class="connect-map__albums" role="group" aria-label="Photo albums by country" hidden>
+    <span>Open a photo album:</span>
   </div>
 </section>
 

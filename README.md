@@ -24,9 +24,11 @@ The homepage includes lightweight photo walls for sharing small pieces of life b
 
 A hand-drawn style global map shows places I have lived, studied, visited, and plan to visit. Different pins distinguish home/lived experience, study/work, visited places, and upcoming visits.
 
+Clicking a country opens the photos taken there. A photo joins an album when its `location` in `_data/galleries.yml` ends with the country's name on the map.
+
 ### Modular News Board
 
-The News section has been redesigned as a compact announcement board. Recent milestones are highlighted as modular cards, while older updates are folded into an archive to keep the homepage readable.
+The News section has been redesigned as a compact announcement board. Recent milestones are highlighted as modular cards, while older updates are folded into an archive to keep the homepage readable. Events with `data-event-start` and `data-event-end` move from "Upcoming" to the archive on their own.
 
 ### Research-Oriented Homepage Content
 
