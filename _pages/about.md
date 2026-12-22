@@ -459,6 +459,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <p><strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong> was accepted by <strong>ICLR 2027</strong>. It fits continuous Gaussians directly to raw k-space, with no grid, NUFFT, or rasterization.</p>
       <a href="https://arxiv.org/pdf/2612.26308">Paper</a>
       <a href="https://github.com/JoosenLi/FD-Gauss">Code</a>
+      <a href="https://www.youtube.com/watch?v=Wu0EPk1r2b4">Video</a>
     </article>
 
     <article class="news-card news-card--highlight">
@@ -575,7 +576,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 
 **Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction**  
 **Qiaoxin Li**, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu  
-*ICLR 2027* [[paper]](https://arxiv.org/pdf/2612.26308) [[code]](https://github.com/JoosenLi/FD-Gauss)
+*ICLR 2027* [[paper]](https://arxiv.org/pdf/2612.26308) [[code]](https://github.com/JoosenLi/FD-Gauss) [[video]](https://www.youtube.com/watch?v=Wu0EPk1r2b4)
 
 <div class="publication-feature">
 <a class="publication-poster" href="{{ '/images/DD-INR.png' | relative_url }}" aria-label="Enlarge the DD-INR poster" aria-haspopup="dialog">
