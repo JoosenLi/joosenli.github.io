@@ -16,5 +16,5 @@ description: Add photos to the homepage photo walls (Lens, Roads, Kitchen, Runni
 
    It resizes to 1600px, removes all metadata including GPS, picks the next number and adds the line to `_data/galleries.yml`. Add `--cover` only if the user wants the photo as a Life Dashboard background.
 5. **Check** `git diff _data/galleries.yml`, and look at the new files.
-6. **Commit and push.** The live site is built from `main`. Publish there only when the user has said to; otherwise push the working branch and ask.
+6. **Commit and push.** The live site is built from `main`. The owner has approved publishing photo updates there directly, without asking each time.
 7. **Reply** with each photo's wall, title and location, so the user can correct them.
