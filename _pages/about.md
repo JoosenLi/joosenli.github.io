@@ -547,10 +547,19 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 <section class="news-board" aria-labelledby="-news">
   <div class="news-board__title-row">
     <h1 id="-news">📣 News</h1>
-    <span class="news-board__updated">Updated June 2026</span>
+    <span class="news-board__updated">Updated December 2026</span>
   </div>
 
   <div class="news-board__featured">
+    <article class="news-card news-card--highlight">
+      <span class="news-card__tag">Paper Acceptance</span>
+      <time datetime="2026-12">2026.12</time>
+      <h2>FD-Gauss accepted to ICLR 2027</h2>
+      <p><strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong> was accepted by <strong>ICLR 2027</strong>. It fits continuous Gaussians directly to raw k-space, with no grid, NUFFT, or rasterization.</p>
+      <a href="https://hal.science/hal-05911815">Paper</a>
+      <a href="https://github.com/JoosenLi/FD-Gauss">Code</a>
+    </article>
+
     <article class="news-card news-card--highlight">
       <span class="news-card__tag">Paper Acceptance</span>
       <time datetime="2026-05">2026.05</time>
@@ -568,22 +577,18 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <a href="https://adac.ornl.gov/19th-adac-symposium-workshop-august-31-september-3-2026/">ADAC workshop</a>
     </article>
 
-    <article class="news-card">
-      <span class="news-card__tag">Workshop</span>
-      <time datetime="2026-07">2026.07</time>
-      <h2>NeuroHack Workshop in Seattle</h2>
-      <p>My application to <strong>NeuroHack</strong> was accepted; I will attend the workshop at the <strong>University of Washington, Seattle</strong> from <strong>July 12–25</strong>. See you in <strong>Seattle</strong>.</p>
-      <a href="https://neurohackademy.org/">Workshop site</a>
-    </article>
-
   </div>
 
   <details class="news-board__archive">
     <summary>
       <span>Earlier Updates</span>
-      <span>7 items</span>
+      <span>8 items</span>
     </summary>
     <ol class="news-timeline">
+      <li>
+        <time datetime="2026-07">2026.07</time>
+        <span>I attended the <strong>NeuroHack Workshop</strong> at the <strong>University of Washington, Seattle</strong> from <strong>July 12–25</strong>. <a href="https://neurohackademy.org/">[website]</a></span>
+      </li>
       <li>
         <time datetime="2026-05">2026.05</time>
         <span>I attended <strong>ISMRM 2026</strong> in <strong>Cape Town</strong> from <strong>May 7–19</strong>. <a href="http://echo.ismrm.org/p/ISMRM2026/452-02-006">[abstract]</a></span>
