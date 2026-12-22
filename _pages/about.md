@@ -50,7 +50,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       <span class="life-card__icon" aria-hidden="true">📷</span>
       <span class="life-card__title">Lens</span>
       <span class="life-card__hint">light, details, quiet moments</span>
-      <p>Even after ten thousand glances, I am still moved by the slow bloom of sunrise, the unhurried colors of sunset, sudden rainbows, unnoticed flowers, the sea retelling itself, the hush of deserts, and the quiet authority of snow-capped mountains.</p>
+      <p>Still moved by slow sunrises, sudden rainbows, and quiet snow-capped mountains.</p>
       <span class="life-card__ref">Open photo wall</span>
     </button>
     <button class="life-card life-card--button life-gallery__open" type="button" data-gallery="travel" aria-haspopup="dialog" aria-controls="life-gallery">
