@@ -172,6 +172,86 @@
     cursor: pointer;
   }
 
+  .publication-video {
+    position: relative;
+    display: block;
+    flex: 0 1 260px;
+    max-width: 100%;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    // Play button: a disc with a triangle.
+    &:before,
+    &:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &:before {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: rgba(#101418, 0.72);
+      transition: background 0.18s ease;
+    }
+
+    &:after {
+      margin-left: 0.12rem;
+      border-style: solid;
+      border-width: 0.6rem 0 0.6rem 1rem;
+      border-color: transparent transparent transparent #fff;
+    }
+
+    &:hover:before,
+    &:focus-visible:before {
+      background: #224b8d;
+    }
+  }
+
+  .publication-video__time {
+    position: absolute;
+    right: 0.4rem;
+    bottom: 0.4rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    background: rgba(#101418, 0.8);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .publication-player {
+    // Fits the 16:9 player inside both the width and the height of the screen.
+    width: min(94vw, 1100px, 142vh);
+    max-width: none;
+    padding: 40px 12px 12px;
+    border: 0;
+    border-radius: 6px;
+
+    &::backdrop { background: rgba(0, 0, 0, 0.72); }
+  }
+
+  .publication-player__frame {
+    aspect-ratio: 16 / 9;
+    background: #000;
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
   .research-overview {
     margin: 0.4em auto 1.2em;
     max-width: 88%;
