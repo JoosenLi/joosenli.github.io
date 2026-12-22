@@ -8,6 +8,14 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  // Dark mode: the visitor's own choice first, then their system setting. Runs before the first paint.
+  (function (root) {
+    var system = window.matchMedia('(prefers-color-scheme: dark)');
+    function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+    function apply() { root.dataset.theme = saved() || (system.matches ? 'dark' : 'light'); }
+    apply();
+    if (system.addEventListener) system.addEventListener('change', apply);
+  })(document.documentElement);
 </script>
 
 <!-- For all browsers -->

@@ -12,5 +12,32 @@
         <ul class="hidden-links hidden"></ul>
       </nav>
     </div>
+    <button class="theme-toggle" type="button" aria-label="Dark mode" title="Switch between light and dark">
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
   </div>
 </div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var button = document.querySelector('.theme-toggle');
+  function sync() { button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
+  sync();
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  button.addEventListener('click', function () {
+    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    function change() { root.dataset.theme = next; }
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+    var box = button.getBoundingClientRect();
+    var at = ' at ' + (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px)';
+    document.startViewTransition(change).ready.then(function () {
+      root.animate(
+        { clipPath: ['circle(0' + at, 'circle(' + Math.hypot(innerWidth, innerHeight) + 'px' + at] },
+        { duration: 450, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(function () {});
+  });
+})();
+</script>

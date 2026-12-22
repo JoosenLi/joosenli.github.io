@@ -1,0 +1,248 @@
+/* ==========================================================================
+   DARK MODE
+   Active when <html data-theme="dark">, set in _includes/head.html.
+   ========================================================================== */
+
+$dark-bg      : #0f141b;
+$dark-surface : #171e27;
+$dark-raised  : #1e2732;
+$dark-line    : rgba(#fff, 0.13);
+$dark-text    : #c8d1da;
+$dark-strong  : #edf2f7;
+$dark-muted   : #98a5b2;
+$dark-link    : #8ab8ff;
+
+.masthead__inner-wrap {
+  display: flex;
+  align-items: center;
+
+  .masthead__menu {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.theme-toggle {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0 0 0 0.6rem;
+  padding: 0;
+  border: 1px solid $border-color;
+  border-radius: 50%;
+  background: transparent;
+  color: $primary-color;
+  cursor: pointer;
+
+  svg {
+    display: block;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: auto;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover svg { transform: rotate(25deg); }
+
+  &:focus-visible {
+    outline: 3px solid rgba($info-color, 0.35);
+    outline-offset: 2px;
+  }
+
+  .theme-toggle__sun { display: none; }
+
+  .no-js & { display: none; }
+}
+
+/* The new theme spreads out from the button (see _includes/masthead.html). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    background-color: $dark-bg;
+
+    body { color: $dark-text; }
+
+    h1, h2, h3, h4, h5, h6, strong { color: $dark-strong; }
+
+    a { color: $dark-link; }
+
+    hr, h1, h2, .paper-box, .masthead, .author__avatar img { border-color: $dark-line; }
+
+    ::selection { background: #2f5fa8; color: #fff; }
+
+    code, pre, .highlight { background: $dark-raised; color: $dark-text; border-color: $dark-line; }
+
+    table, th, td { border-color: $dark-line; }
+
+    th { background: $dark-raised; }
+
+    blockquote { color: $dark-muted; border-color: $dark-line; }
+
+    /* navigation */
+    .masthead, .greedy-nav { background: $dark-bg; }
+
+    .greedy-nav {
+      a { color: $dark-muted; }
+      a:hover { color: $dark-strong; }
+      button { background-color: #3a4653; }
+
+      .hidden-links {
+        background: $dark-raised;
+        border-color: $dark-line;
+        box-shadow: 0 8px 24px rgba(#000, 0.5);
+
+        a:hover { background: rgba(#fff, 0.08); }
+        li { border-color: $dark-line; }
+        &:before { border-color: $dark-line transparent; }
+        &:after { border-color: $dark-raised transparent; }
+      }
+    }
+
+    .theme-toggle {
+      border-color: $dark-line;
+      color: #ffd27a;
+
+      .theme-toggle__sun { display: block; }
+      .theme-toggle__moon { display: none; }
+    }
+
+    /* sidebar */
+    .author__urls {
+      background: $dark-surface;
+      border-color: $dark-line;
+      box-shadow: 0 8px 24px rgba(#000, 0.5);
+
+      &:before { border-color: $dark-line transparent; }
+      &:after { border-color: $dark-surface transparent; }
+
+      @include breakpoint($large) {
+        background: transparent;
+        box-shadow: none;
+      }
+    }
+
+    .author__urls.social-icons {
+      .fa, .fas, .fab, .ai, svg { color: $dark-muted; }
+      .fa-linkedin { color: #4aa8e0; }
+    }
+
+    /* publications: soften the white posters */
+    .paper-box .paper-box-image img { box-shadow: 0 4px 16px rgba(#000, 0.55); }
+
+    .badge { background-color: #2f62c0; }
+
+    .paper-box-image img,
+    .connect-map__canvas > img { filter: brightness(0.88); }
+
+    .publication-lightbox img { filter: none; }
+
+    .page__content {
+      .research-overview img { filter: brightness(0.9); box-shadow: 0 4px 16px rgba(#000, 0.5); }
+
+      /* news */
+      .news-board { background: $dark-surface; border-color: $dark-line; }
+
+      .news-board__updated,
+      .news-card time,
+      .news-timeline time,
+      .news-board__archive summary:after,
+      .news-board__archive summary span:last-child { color: $dark-muted; }
+
+      .news-card { background: $dark-raised; border-color: $dark-line; }
+
+      .news-card:hover { border-color: rgba($dark-link, 0.5); box-shadow: 0 6px 18px rgba(#000, 0.4); }
+
+      .news-card--highlight { background: #1b2a40; border-color: rgba($dark-link, 0.4); }
+
+      .news-card p,
+      .news-timeline li,
+      .news-board__archive summary { color: $dark-text; }
+
+      .news-card__tag { background: rgba($dark-link, 0.12); border-color: rgba($dark-link, 0.3); color: $dark-link; }
+
+      .news-board__archive { background: rgba($dark-raised, 0.6); border-color: $dark-line; }
+
+      /* life dashboard */
+      .life-dashboard { background: $dark-surface; border-color: $dark-line; }
+
+      .life-dashboard__egg p { background: $dark-raised; border-color: $dark-line; color: $dark-text; }
+
+      .life-card:not(.life-card--button) {
+        background: $dark-raised;
+        border-color: $dark-line;
+
+        p, .life-card__hint { color: $dark-muted; }
+        .life-card__ref { color: $dark-link; }
+      }
+
+      .life-card:hover { border-color: rgba($dark-link, 0.5); }
+
+      /* map */
+      .connect-map { background: $dark-surface; border-color: $dark-line; }
+
+      .connect-map__canvas { border-color: $dark-line; }
+
+      .connect-map__legend,
+      .connect-map__albums { color: $dark-muted; }
+
+      .connect-map__dot--visited { background: #5b8fe0; }
+      .connect-map__dot--home { background: #2bb3a6; }
+      .connect-map__dot--work { background: #8c90ff; }
+      .connect-map__dot--upcoming { background: transparent; }
+
+      .connect-map__marker::after { background: $dark-raised; border-color: $dark-line; color: $dark-strong; }
+
+      .connect-map__albums button {
+        background: $dark-raised;
+        border-color: rgba($dark-link, 0.3);
+        color: $dark-link;
+
+        &:hover { background: rgba($dark-link, 0.15); border-color: rgba($dark-link, 0.6); }
+        small { color: $dark-muted; }
+      }
+
+      /* photo walls */
+      .kitchen-gallery { color: $dark-text; }
+
+      .kitchen-gallery__panel { background: $dark-surface; border-color: $dark-line; }
+
+      .kitchen-gallery__header p { color: $dark-muted; }
+
+      .kitchen-gallery__close {
+        background: $dark-raised;
+        border-color: $dark-line;
+        color: $dark-text;
+
+        &:hover { color: $dark-link; border-color: rgba($dark-link, 0.5); }
+      }
+
+      .kitchen-gallery__stage { background: linear-gradient(#141a22, #10151c); }
+
+      .kitchen-gallery__stage .kitchen-photo {
+        border-color: $dark-line;
+        background: $dark-raised;
+        box-shadow: 0 7px 20px rgba(#000, 0.4);
+
+        figcaption {
+          background: rgba($dark-bg, 0.76);
+          color: $dark-strong;
+
+          small { color: #b4c0cb; }
+        }
+      }
+
+      .life-gallery__viewer img { background: $dark-bg; }
+
+      .life-gallery__viewer-caption,
+      .life-gallery__viewer-close { background: rgba($dark-raised, 0.92); border-color: $dark-line; color: $dark-strong; }
+
+      .life-gallery__viewer-caption small { color: #b4c0cb; }
+    }
+  }
+}
