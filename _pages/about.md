@@ -19,7 +19,8 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
 - **Joint optimization of non-Cartesian trajectories and physics-driven fMRI reconstruction**
 
 <figure class="research-overview">
-  <img src="/images/location-fMRI-Reconstruction.png" alt="Overview of the role of fMRI reconstruction in the imaging and analysis pipeline">
+  <img class="only-light" src="/images/location-fMRI-Reconstruction.png" alt="Overview of the role of fMRI reconstruction in the imaging and analysis pipeline">
+  <img class="only-dark" src="/images/location-fMRI-Reconstruction-dark.webp" alt="Overview of the role of fMRI reconstruction in the imaging and analysis pipeline">
 </figure>
 
 - **Foundation models** for brain imaging
