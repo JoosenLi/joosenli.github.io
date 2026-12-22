@@ -179,6 +179,12 @@ kitchen:
     - { file: "/images/galleries/kitchen/kitchen-23.jpg", label: "Lemon Pan-Fried Chicken", location: "Home Kitchen", cover: true }
     - { file: "/images/galleries/kitchen/kitchen-24.jpg", label: "Thai Spicy Shrimp", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-25.jpg", label: "Soy Sauce Chicken", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-26.jpg", label: "Thai Basil Pork Rice", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-27.jpg", label: "Stir-Fried Beef Tripe", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-28.jpg", label: "Egg Tarts", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-29.jpg", label: "Scallion Oil Noodles", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-30.jpg", label: "Cold Noodles with Shredded Chicken", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-31.jpg", label: "Homemade Burger", location: "Home Kitchen" }
 run:
   title: "Running Wall"
   intro: "Race mornings, group runs, and the rhythm of long roads."
