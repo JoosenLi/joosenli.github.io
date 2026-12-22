@@ -575,15 +575,14 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 ### MR Imaging
 
 <div class="publication-feature">
-<a class="publication-video" href="https://www.youtube.com/watch?v=Wu0EPk1r2b4" data-video="Wu0EPk1r2b4" aria-label="Play the FD-Gauss video, 10 minutes 9 seconds" aria-haspopup="dialog">
-  <img src="{{ '/images/FD-Gauss-video.jpg' | relative_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
-  <span class="publication-video__time" aria-hidden="true">10:09</span>
+<a class="publication-poster" href="{{ '/images/FD-Gauss.jpg' | relative_url }}" aria-label="Enlarge the FD-Gauss poster" aria-haspopup="dialog">
+  <img src="{{ '/images/FD-Gauss.jpg' | relative_url }}" alt="FD-Gauss illustrated overview: fitting 3D Gaussians directly to raw k-space for non-Cartesian parallel MRI reconstruction, ICLR 2027." width="1672" height="941" loading="lazy" decoding="async">
 </a>
 <p class="publication-feature__text">
 <strong>Fourier-Dual Gaussian Representations for 3D Non-Cartesian Parallel MRI Reconstruction</strong><br>
 <strong>Qiaoxin Li</strong>, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu<br>
 <em>ICLR 2027</em><br>
-<a href="https://arxiv.org/pdf/2612.26308">[paper]</a> <a href="https://github.com/JoosenLi/FD-Gauss">[code]</a> <a href="https://www.youtube.com/watch?v=Wu0EPk1r2b4">[video]</a>
+<a href="https://arxiv.org/pdf/2612.26308">[paper]</a> <a href="https://github.com/JoosenLi/FD-Gauss">[code]</a> <a href="https://www.youtube.com/watch?v=Wu0EPk1r2b4" data-video="Wu0EPk1r2b4" aria-haspopup="dialog">[video]</a>
 </p>
 </div>
 
@@ -596,7 +595,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
   // The YouTube player loads only after a click, so visitors who don't watch load nothing from YouTube.
   const dialog = document.querySelector('.publication-player');
   const frame = dialog.querySelector('.publication-player__frame');
-  document.querySelector('.publication-video').addEventListener('click', (event) => {
+  document.querySelector('.publication-feature [data-video]').addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
     const player = document.createElement('iframe');
@@ -639,13 +638,14 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     const trigger = event.target.closest('.publication-poster');
     if (!trigger) return;
     event.preventDefault();
+    event.stopPropagation(); // the theme's own image viewer would open behind this one
     const thumbnail = trigger.querySelector('img');
     const enlarged = dialog.querySelector('img');
     enlarged.src = trigger.href;
     enlarged.alt = thumbnail.alt;
     dialog.setAttribute('aria-label', thumbnail.alt);
     dialog.showModal();
-  });
+  }, true);
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
