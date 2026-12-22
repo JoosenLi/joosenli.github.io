@@ -54,6 +54,9 @@ $dark-link    : #8ab8ff;
   .no-js & { display: none; }
 }
 
+/* Pictures that come in a light and a dark version. */
+.page__content img.only-dark { display: none; }
+
 /* The new theme spreads out from the button (see _includes/masthead.html). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -143,7 +146,10 @@ $dark-link    : #8ab8ff;
     .publication-lightbox img { filter: none; }
 
     .page__content {
-      .research-overview img { filter: brightness(0.9); box-shadow: 0 4px 16px rgba(#000, 0.5); }
+      img.only-light { display: none; }
+      img.only-dark { display: inline-block; }
+
+      .research-overview img { border: 1px solid $dark-line; box-shadow: none; }
 
       /* news */
       .news-board { background: $dark-surface; border-color: $dark-line; }
