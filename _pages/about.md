@@ -145,10 +145,23 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       return copy;
     }
 
-    function renderPhotos(gallery) {
+    // Give the photo from the dashboard card the largest place on the wall and keep it there.
+    function pinFirstPhoto() {
+      const slots = Array.prototype.slice.call(wall.children);
+      const area = function (slot) { return slot.offsetWidth * slot.offsetHeight; };
+      const first = slots[0];
+      const largest = slots.reduce(function (best, slot) { return area(slot) > area(best) ? slot : best; });
+      const place = first.className;
+      first.className = largest.className;
+      largest.className = place;
+      first.dataset.pinned = "true";
+    }
+
+    function renderPhotos(gallery, firstPhoto) {
       const count = Math.min(gallery.photos.length, slotCount);
       const layout = count < slotCount ? "layout-few" : layouts[Math.floor(Math.random() * layouts.length)];
-      const selectedPhotos = shuffledPhotos(gallery.photos).slice(0, slotCount);
+      const others = shuffledPhotos(gallery.photos).filter(function (photo) { return photo !== firstPhoto; });
+      const selectedPhotos = (firstPhoto ? [firstPhoto] : []).concat(others).slice(0, slotCount);
       wall.className = "kitchen-gallery__photos " + layout;
       wall.style.setProperty("--cols", count <= 3 ? count : Math.ceil(count / 2));
       wall.style.setProperty("--cols-narrow", Math.min(count, 2));
@@ -175,6 +188,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       wall.querySelectorAll(".kitchen-photo").forEach(function (slot, index) {
         slot.dataset.photoIndex = String(gallery.photos.indexOf(selectedPhotos[index]));
       });
+      if (firstPhoto) pinFirstPhoto();
     }
 
     function openViewer(slot) {
@@ -277,6 +291,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       });
       const available = slots.filter(function (slot) {
         return slot.dataset.paused !== "true" &&
+          slot.dataset.pinned !== "true" &&
           slot.dataset.updating !== "true" &&
           !slot.querySelector(".kitchen-photo__shards");
       });
@@ -304,24 +319,26 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       timer = null;
     }
 
-    function openGallery(gallery) {
+    function openGallery(gallery, firstPhoto) {
       stopRotation();
       activeGallery = gallery;
       title.textContent = gallery.title;
       intro.textContent = gallery.intro;
-      renderPhotos(gallery);
       if (typeof dialog.showModal === "function") {
         dialog.showModal();
       } else {
         dialog.setAttribute("open", "");
       }
+      renderPhotos(gallery, firstPhoto);
       startRotation();
     }
 
     openButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         const gallery = galleries[button.dataset.gallery];
-        if (gallery) openGallery(gallery);
+        if (!gallery) return;
+        const cover = button.querySelector(".life-card__photos").lastElementChild.src.split("/").pop();
+        openGallery(gallery, gallery.photos.find(function (photo) { return photo.file.split("/").pop() === cover; }));
       });
     });
 
