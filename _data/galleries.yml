@@ -77,6 +77,7 @@ lens:
     - { file: "/images/galleries/lens/lens-69.jpg", label: "Camps Bay Portrait II", location: "Cape Town, South Africa" }
     - { file: "/images/galleries/lens/lens-70.jpg", label: "Cape Town Sunset", location: "Cape Town, South Africa" }
     - { file: "/images/galleries/lens/lens-71.jpg", label: "Whale", location: "Cape Town, South Africa" }
+    - { file: "/images/galleries/lens/lens-72.jpg", label: "Turquoise Shore", location: "Cap Zebib, Tunisia" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
