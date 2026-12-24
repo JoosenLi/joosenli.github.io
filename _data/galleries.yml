@@ -116,6 +116,7 @@ lens:
     - { file: "/images/galleries/lens/lens-108.jpg", label: "Lake among the Evergreens", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/lens/lens-109.jpg", label: "Lake View from the Trail", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/lens/lens-110.jpg", label: "Alpine Lake and Meadow", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-111.jpg", label: "Mount Rainier above the Crags", location: "Mount Rainier National Park, United States" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
@@ -230,6 +231,10 @@ travel:
     - { file: "/images/galleries/travel/travel-109.jpg", label: "Running down the Trail", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-110.jpg", label: "Looking Back at the Camera", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-111.jpg", label: "Sunshine and Mount Rainier", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-112.jpg", label: "Alone by the Green Lake", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-113.jpg", label: "Resting on the Lakeshore", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-114.jpg", label: "Skipping along the Lake", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-115.jpg", label: "Hooded Hiker in the Meadow", location: "Mount Rainier National Park, United States" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
