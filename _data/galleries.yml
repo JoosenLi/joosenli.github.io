@@ -79,6 +79,7 @@ lens:
     - { file: "/images/galleries/lens/lens-71.jpg", label: "Whale", location: "Cape Town, South Africa" }
     - { file: "/images/galleries/lens/lens-72.jpg", label: "Turquoise Shore", location: "Cap Zebib, Tunisia" }
     - { file: "/images/galleries/lens/lens-73.jpg", label: "Seashell Strings by the Sea", location: "Mahdia, Tunisia" }
+    - { file: "/images/galleries/lens/lens-74.jpg", label: "Red Sun on the Horizon", location: "Mahdia, Tunisia" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
@@ -163,6 +164,7 @@ travel:
     - { file: "/images/galleries/travel/travel-79.jpg", label: "Breakfast with a Curious Cat", location: "Tunisia" }
     - { file: "/images/galleries/travel/travel-80.jpg", label: "Reaching for the Shells", location: "Mahdia, Tunisia" }
     - { file: "/images/galleries/travel/travel-81.jpg", label: "Golden Light under the Parasol", location: "Mahdia, Tunisia" }
+    - { file: "/images/galleries/travel/travel-82.jpg", label: "Ramparts above the Sea", location: "Sousse, Tunisia" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
@@ -225,3 +227,4 @@ run:
     - { file: "/images/galleries/run/run-13.jpg", label: "Yanqi Lake Running Club", location: "Yanqi Lake, Beijing, China" }
     - { file: "/images/galleries/run/run-14.jpg", label: "Yanqi Lake Group Run", location: "Yanqi Lake, Beijing, China", cover: true }
     - { file: "/images/galleries/run/run-15.jpg", label: "Yanqi Lake Training", location: "Yanqi Lake, Beijing, China", cover: true }
+    - { file: "/images/galleries/run/run-16.jpg", label: "Running by the Sea", location: "Mahdia, Tunisia" }
