@@ -125,6 +125,15 @@ lens:
     - { file: "/images/galleries/lens/lens-117.jpg", label: "Gulls on Grey Water", location: "Olympic Peninsula, United States" }
     - { file: "/images/galleries/lens/lens-118.jpg", label: "Sea Cliffs of Cape Flattery", location: "Cape Flattery, United States" }
     - { file: "/images/galleries/lens/lens-119.jpg", label: "Mist over Lake Crescent", location: "Olympic National Park, United States" }
+    - { file: "/images/galleries/lens/lens-120.jpg", label: "Gull on Rippled Blue", location: "Olympic Peninsula, United States" }
+    - { file: "/images/galleries/lens/lens-121.jpg", label: "Tanker beyond the Pier", location: "Olympic Peninsula, United States" }
+    - { file: "/images/galleries/lens/lens-122.jpg", label: "Buck in Velvet", location: "Olympic National Park, United States" }
+    - { file: "/images/galleries/lens/lens-123.jpg", label: "Marmot Napping on a Rock", location: "Olympic National Park, United States" }
+    - { file: "/images/galleries/lens/lens-124.jpg", label: "Chipmunk Snack Time", location: "Olympic National Park, United States" }
+    - { file: "/images/galleries/lens/lens-125.jpg", label: "Lavender Field in Bloom", location: "Washington State, United States" }
+    - { file: "/images/galleries/lens/lens-126.jpg", label: "Pink and Blue Lacecap Hydrangea", location: "Washington State, United States" }
+    - { file: "/images/galleries/lens/lens-127.jpg", label: "Pale Blue Hydrangea", location: "Washington State, United States" }
+    - { file: "/images/galleries/lens/lens-128.jpg", label: "White Lacecap Hydrangea", location: "Washington State, United States" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
@@ -250,6 +259,7 @@ travel:
     - { file: "/images/galleries/travel/travel-120.jpg", label: "At Sol Duc Falls", location: "Olympic National Park, United States" }
     - { file: "/images/galleries/travel/travel-121.jpg", label: "Bridge in the Mossy Forest", location: "Olympic National Park, United States" }
     - { file: "/images/galleries/travel/travel-122.jpg", label: "Road through the Evergreens", location: "Olympic Peninsula, United States" }
+    - { file: "/images/galleries/travel/travel-123.jpg", label: "Above the Clouded Valley", location: "Olympic National Park, United States" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
