@@ -150,6 +150,7 @@ travel:
     - { file: "/images/galleries/lens/lens-69.jpg", label: "Camps Bay Portrait II", location: "Cape Town, South Africa" }
     - { file: "/images/galleries/lens/lens-67.jpg", label: "Facing the Sea", location: "Cape Town, South Africa" }
     - { file: "/images/galleries/lens/lens-61.jpg", label: "Charming Africa", location: "South Africa" }
+    - { file: "/images/galleries/travel/travel-68.jpg", label: "Sunny Day on the Boat", location: "Tunisia" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
