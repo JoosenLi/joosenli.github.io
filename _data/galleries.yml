@@ -90,6 +90,10 @@ lens:
     - { file: "/images/galleries/lens/lens-82.jpg", label: "Diablo Lake through the Pines", location: "North Cascades National Park, United States" }
     - { file: "/images/galleries/lens/lens-83.jpg", label: "Wildflowers along the Stream", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/lens/lens-84.jpg", label: "Ground Squirrel on the Lookout", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-85.jpg", label: "Tatoosh Range Panorama", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-86.jpg", label: "Blue Layers of the Cascades", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-87.jpg", label: "Wildflowers below Mount Rainier", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-88.jpg", label: "Mount Adams on the Horizon", location: "Mount Rainier National Park, United States" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
@@ -190,6 +194,7 @@ travel:
     - { file: "/images/galleries/travel/travel-95.jpg", label: "Resting at the 1870 Climbers' Camp", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-96.jpg", label: "Footbridge below the Glaciers", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-97.jpg", label: "Looking out over Paradise", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-98.jpg", label: "Facing Mount Adams", location: "Mount Rainier National Park, United States" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
