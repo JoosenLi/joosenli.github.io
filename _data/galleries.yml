@@ -95,6 +95,8 @@ lens:
     - { file: "/images/galleries/lens/lens-87.jpg", label: "Wildflowers below Mount Rainier", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/lens/lens-88.jpg", label: "Mount Adams on the Horizon", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/lens/lens-89.jpg", label: "High above Paradise", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-90.jpg", label: "Mount Adams Close Up", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/lens/lens-91.jpg", label: "Ground Squirrel Snack Time", location: "Mount Rainier National Park, United States" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
@@ -200,6 +202,9 @@ travel:
     - { file: "/images/galleries/travel/travel-100.jpg", label: "Cowboy Hat and Mount Adams", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-101.jpg", label: "Mid-Conversation on the Ridge", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-102.jpg", label: "Beside the Glacier", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-103.jpg", label: "Open Arms, Open Mountains", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-104.jpg", label: "Cross-Legged above the Valley", location: "Mount Rainier National Park, United States" }
+    - { file: "/images/galleries/travel/travel-105.jpg", label: "Quiet Moment on the Rocks", location: "Mount Rainier National Park, United States" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
