@@ -185,6 +185,13 @@ kitchen:
     - { file: "/images/galleries/kitchen/kitchen-29.jpg", label: "Scallion Oil Noodles", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-30.jpg", label: "Cold Noodles with Shredded Chicken", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-31.jpg", label: "Homemade Burger", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-32.jpg", label: "Sichuan Chili Chicken", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-33.jpg", label: "Steak with Spaghetti Bolognese", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-34.jpg", label: "Scallion Flower Rolls", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-35.jpg", label: "Steamed Buns", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-36.jpg", label: "Crispy Sesame Pan-Fried Buns", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-37.jpg", label: "Braised Beef Shank", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-38.jpg", label: "Durian Pizza", location: "Home Kitchen" }
 run:
   title: "Running Wall"
   intro: "Race mornings, group runs, and the rhythm of long roads."
