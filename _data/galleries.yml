@@ -175,7 +175,6 @@ kitchen:
     - { file: "/images/galleries/kitchen/kitchen-19.jpg", label: "Hot and Sour Cabbage", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-20.jpg", label: "Stir-Fried Beef", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-21.jpg", label: "Homemade Crispy Rice", location: "Home Kitchen" }
-    - { file: "/images/galleries/kitchen/kitchen-22.jpg", label: "Homemade Pan-Fried Buns", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-23.jpg", label: "Lemon Pan-Fried Chicken", location: "Home Kitchen", cover: true }
     - { file: "/images/galleries/kitchen/kitchen-24.jpg", label: "Thai Spicy Shrimp", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-25.jpg", label: "Soy Sauce Chicken", location: "Home Kitchen" }
@@ -191,7 +190,7 @@ kitchen:
     - { file: "/images/galleries/kitchen/kitchen-35.jpg", label: "Steamed Buns", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-36.jpg", label: "Crispy Sesame Pan-Fried Buns", location: "Home Kitchen" }
     - { file: "/images/galleries/kitchen/kitchen-37.jpg", label: "Braised Beef Shank", location: "Home Kitchen" }
-    - { file: "/images/galleries/kitchen/kitchen-38.jpg", label: "Durian Pizza", location: "Home Kitchen" }
+    - { file: "/images/galleries/kitchen/kitchen-38.jpg", label: "Durian Pineapple Pizza", location: "Home Kitchen" }
 run:
   title: "Running Wall"
   intro: "Race mornings, group runs, and the rhythm of long roads."
