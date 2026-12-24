@@ -157,6 +157,7 @@ travel:
     - { file: "/images/galleries/travel/travel-74.jpg", label: "The Arena in Black and White", location: "El Jem, Tunisia" }
     - { file: "/images/galleries/travel/travel-75.jpg", label: "El Jem Amphitheatre", location: "El Jem, Tunisia" }
     - { file: "/images/galleries/travel/travel-76.jpg", label: "Camel by the Amphitheatre", location: "El Jem, Tunisia" }
+    - { file: "/images/galleries/travel/travel-77.jpg", label: "Palms and Pools by the Sea", location: "Mahdia, Tunisia" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
