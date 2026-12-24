@@ -170,6 +170,7 @@ travel:
     - { file: "/images/galleries/travel/travel-83.jpg", label: "Jumping for Joy under the Arch", location: "Hammamet, Tunisia" }
     - { file: "/images/galleries/travel/travel-84.jpg", label: "Peace Sign in Mid-Air", location: "Hammamet, Tunisia" }
     - { file: "/images/galleries/travel/travel-85.jpg", label: "Sea Breeze on the Rocks", location: "Hammamet, Tunisia" }
+    - { file: "/images/galleries/travel/travel-86.jpg", label: "Cologne Cathedral", location: "Cologne, Germany" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
