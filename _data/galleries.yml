@@ -80,7 +80,7 @@ lens:
     - { file: "/images/galleries/lens/lens-72.jpg", label: "Turquoise Shore", location: "Cap Zebib, Tunisia" }
     - { file: "/images/galleries/lens/lens-73.jpg", label: "Seashell Strings by the Sea", location: "Mahdia, Tunisia" }
     - { file: "/images/galleries/lens/lens-74.jpg", label: "Red Sun on the Horizon", location: "Mahdia, Tunisia" }
-    - { file: "/images/galleries/lens/lens-75.jpg", label: "Emerald Bay", location: "Tunisia" }
+    - { file: "/images/galleries/lens/lens-75.jpg", label: "Emerald Bay", location: "Hammamet, Tunisia" }
     - { file: "/images/galleries/lens/lens-76.jpg", label: "The Alps from Above", location: "In Flight over the Alps" }
 travel:
   title: "Roads Wall"
@@ -167,9 +167,9 @@ travel:
     - { file: "/images/galleries/travel/travel-80.jpg", label: "Reaching for the Shells", location: "Mahdia, Tunisia" }
     - { file: "/images/galleries/travel/travel-81.jpg", label: "Golden Light under the Parasol", location: "Mahdia, Tunisia" }
     - { file: "/images/galleries/travel/travel-82.jpg", label: "Ramparts above the Sea", location: "Sousse, Tunisia" }
-    - { file: "/images/galleries/travel/travel-83.jpg", label: "Jumping for Joy under the Arch", location: "Tunisia" }
-    - { file: "/images/galleries/travel/travel-84.jpg", label: "Peace Sign in Mid-Air", location: "Tunisia" }
-    - { file: "/images/galleries/travel/travel-85.jpg", label: "Sea Breeze on the Rocks", location: "Tunisia" }
+    - { file: "/images/galleries/travel/travel-83.jpg", label: "Jumping for Joy under the Arch", location: "Hammamet, Tunisia" }
+    - { file: "/images/galleries/travel/travel-84.jpg", label: "Peace Sign in Mid-Air", location: "Hammamet, Tunisia" }
+    - { file: "/images/galleries/travel/travel-85.jpg", label: "Sea Breeze on the Rocks", location: "Hammamet, Tunisia" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
