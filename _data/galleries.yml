@@ -176,6 +176,9 @@ travel:
     - { file: "/images/galleries/travel/travel-89.jpg", label: "Saint Paul's Church on the Ill", location: "Strasbourg, France" }
     - { file: "/images/galleries/travel/travel-90.jpg", label: "Apple Tarte Flambée in Flames", location: "Strasbourg, France" }
     - { file: "/images/galleries/travel/travel-91.jpg", label: "Strasbourg Cathedral at Dusk", location: "Strasbourg, France" }
+    - { file: "/images/galleries/travel/travel-92.jpg", label: "Max Ernst at Museum Ludwig", location: "Cologne, Germany" }
+    - { file: "/images/galleries/travel/travel-93.jpg", label: "Cologne Cathedral under a Blue Sky", location: "Cologne, Germany" }
+    - { file: "/images/galleries/travel/travel-94.jpg", label: "Matcha Ice Cream and Soufflé Pancakes", location: "Düsseldorf, Germany" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
