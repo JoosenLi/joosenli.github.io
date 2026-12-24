@@ -152,6 +152,7 @@ travel:
     - { file: "/images/galleries/lens/lens-61.jpg", label: "Charming Africa", location: "South Africa" }
     - { file: "/images/galleries/travel/travel-68.jpg", label: "Sunny Day on the Boat", location: "Cap Zebib, Tunisia" }
     - { file: "/images/galleries/travel/travel-69.jpg", label: "Couscous at a Classmate's Wedding", location: "Tunisia" }
+    - { file: "/images/galleries/travel/travel-70.jpg", label: "Dressed for a Classmate's Wedding", location: "Tunisia" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
