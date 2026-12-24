@@ -173,6 +173,8 @@ travel:
     - { file: "/images/galleries/travel/travel-86.jpg", label: "Cologne Cathedral", location: "Cologne, Germany" }
     - { file: "/images/galleries/travel/travel-87.jpg", label: "Fountain and Twin Spires", location: "Baden-Baden, Germany" }
     - { file: "/images/galleries/travel/travel-88.jpg", label: "Old Town Domes and Towers", location: "Baden-Baden, Germany" }
+    - { file: "/images/galleries/travel/travel-89.jpg", label: "Saint Paul's Church on the Ill", location: "Strasbourg, France" }
+    - { file: "/images/galleries/travel/travel-90.jpg", label: "Apple Tarte Flambée in Flames", location: "Strasbourg, France" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
