@@ -120,6 +120,10 @@ lens:
     - { file: "/images/galleries/lens/lens-112.jpg", label: "Bald Eagle on the Lookout", location: "Olympic National Park, United States" }
     - { file: "/images/galleries/lens/lens-113.jpg", label: "Giants of the Rainforest", location: "Olympic National Park, United States" }
     - { file: "/images/galleries/lens/lens-114.jpg", label: "Elk with a Fern Crown", location: "Olympic National Park, United States" }
+    - { file: "/images/galleries/lens/lens-115.jpg", label: "Elk Herd by the Road", location: "Olympic Peninsula, United States" }
+    - { file: "/images/galleries/lens/lens-116.jpg", label: "Mist in the Forest", location: "Olympic Peninsula, United States" }
+    - { file: "/images/galleries/lens/lens-117.jpg", label: "Gulls on Grey Water", location: "Olympic Peninsula, United States" }
+    - { file: "/images/galleries/lens/lens-118.jpg", label: "Sea Cliffs of Cape Flattery", location: "Cape Flattery, United States" }
 travel:
   title: "Roads Wall"
   intro: "Roads, cities, coastlines, mountains, and the feeling of moving through them."
@@ -240,6 +244,7 @@ travel:
     - { file: "/images/galleries/travel/travel-115.jpg", label: "Hooded Hiker in the Meadow", location: "Mount Rainier National Park, United States" }
     - { file: "/images/galleries/travel/travel-116.jpg", label: "Driftwood Shelter by the Pacific", location: "Olympic National Park, United States" }
     - { file: "/images/galleries/travel/travel-117.jpg", label: "Inside a Driftwood Tent", location: "Olympic National Park, United States" }
+    - { file: "/images/galleries/travel/travel-118.jpg", label: "Holding Up a Fallen Giant", location: "Olympic National Park, United States" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
