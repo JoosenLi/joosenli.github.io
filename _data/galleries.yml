@@ -171,6 +171,8 @@ travel:
     - { file: "/images/galleries/travel/travel-84.jpg", label: "Peace Sign in Mid-Air", location: "Hammamet, Tunisia" }
     - { file: "/images/galleries/travel/travel-85.jpg", label: "Sea Breeze on the Rocks", location: "Hammamet, Tunisia" }
     - { file: "/images/galleries/travel/travel-86.jpg", label: "Cologne Cathedral", location: "Cologne, Germany" }
+    - { file: "/images/galleries/travel/travel-87.jpg", label: "Fountain and Twin Spires", location: "Baden-Baden, Germany" }
+    - { file: "/images/galleries/travel/travel-88.jpg", label: "Old Town Domes and Towers", location: "Baden-Baden, Germany" }
 kitchen:
   title: "Kitchen Wall"
   intro: "Small experiments, big appetite, and a table that is better when shared."
