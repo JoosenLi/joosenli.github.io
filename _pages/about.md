@@ -800,6 +800,10 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 })();
 </script>
 
+**Continuous Representation Before Reconstruction: An Analytical Framework for 3D Parallel MRI Simulation**  
+**Qiaoxin Li**, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu  
+*arXiv preprint, 2026* [[paper]](https://arxiv.org/pdf/2612.26304)
+
 **Temporal Attention-Induced Scan-Specific fMRI Reconstruction Meets Time-Varying Trajectories**  
 **Qiaoxin Li**, Caini Pan, Pierre-Antoine Comby, Chaithya Giliyar Radhakrishna, Philippe Ciuciu  
 *ISMRM 2026 – PowerPitch Oral* [[abstract]](http://echo.ismrm.org/p/ISMRM2026/452-02-006)
