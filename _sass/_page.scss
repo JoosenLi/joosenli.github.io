@@ -176,7 +176,7 @@
     .kitchen-gallery.is-leaving::backdrop { animation: soft-out 0.26s ease-in both; }
   }
 
-  // The place on the wall that the flying photo is heading for.
+  // The place on the wall of a photo that is flying or enlarged.
   .kitchen-photo.is-awaited {
     &, * {
       visibility: hidden;
@@ -1200,7 +1200,6 @@
     place-items: center;
     padding: 1rem;
     background: rgba(#101418, 0.72);
-    animation: life-pop 0.18s ease-out;
 
     &[hidden] {
       display: none;
@@ -1216,6 +1215,7 @@
       border-radius: 8px;
       background: #f4f6f8;
       box-shadow: 0 18px 48px rgba(#000, 0.32);
+      transform-origin: 0 0;
     }
   }
 

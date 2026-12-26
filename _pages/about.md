@@ -130,6 +130,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pin = null;     // the map pin the open album came out of
     let flight = null;  // the dashboard photo on its way to the wall
+    let lifted = null;  // the place on the wall of the photo that is enlarged
     let nextPhoto = slotCount;
     let timer = null;
     let activeGallery = null;
@@ -251,19 +252,89 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       return firstPhoto ? pinFirstPhoto() : null;
     }
 
+    // The photo as it is painted in its frame, without the empty bands beside it.
+    function paintedBox(image) {
+      const box = image.getBoundingClientRect();
+      const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+      const width = image.naturalWidth * scale;
+      return {
+        left: box.left + (box.width - width) / 2,
+        top: box.top + (box.height - image.naturalHeight * scale) / 2,
+        width: width
+      };
+    }
+
+    // The transform that puts the enlarged photo exactly over its place on the wall.
+    function wallTransform() {
+      const image = lifted && lifted.querySelector("img");
+      if (!canAnimate() || !image || !image.naturalWidth || image.src !== viewerImage.src) return null;
+      const at = paintedBox(image);
+      const to = viewerImage.getBoundingClientRect();
+      if (!at.width || !to.width) return null;
+      return "translate(" + (at.left - to.left) + "px, " + (at.top - to.top) + "px) scale(" + at.width / to.width + ")";
+    }
+
+    function stopViewerAnimations() {
+      if (!viewer.getAnimations) return;
+      viewer.getAnimations({ subtree: true }).forEach(function (animation) { animation.cancel(); });
+    }
+
     function openViewer(slot) {
       const image = slot.querySelector("img");
       const caption = slot.querySelector("figcaption");
+      if (!viewer.hidden) closeViewer();
       stopRotation();
       slot.dataset.paused = "true";
+      lifted = slot;
       viewerImage.src = image.src;
       viewerImage.alt = image.alt;
       viewerCaption.innerHTML = caption.innerHTML;
       viewer.hidden = false;
+      if (viewerImage.complete) liftPhoto();
+      else viewerImage.onload = liftPhoto;
+    }
+
+    // Lift the photo off the wall and let it grow into the enlarged view.
+    function liftPhoto() {
+      viewerImage.onload = null;
+      const start = wallTransform();
+      if (!start) return;
+      lifted.classList.add("is-awaited");
+      viewerImage.animate([{ transform: start }, { transform: "none" }],
+        { duration: 460, easing: "cubic-bezier(0.25, 0.8, 0.25, 1)" });
+      viewer.animate([{ backgroundColor: "rgba(16, 20, 24, 0)" }, {}], { duration: 320, easing: "ease-out" });
+      [viewerCaption, viewerClose].forEach(function (part) {
+        part.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 240, fill: "backwards" });
+      });
+    }
+
+    // Put the photo back in its place on the wall, from wherever it is now.
+    function returnPhoto() {
+      if (viewer.classList.contains("is-leaving")) return;
+      const transform = window.getComputedStyle(viewerImage).transform;
+      const shade = window.getComputedStyle(viewer).backgroundColor;
+      stopViewerAnimations();
+      const end = wallTransform();
+      if (!end) {
+        closeViewer();
+        return;
+      }
+      const timing = { duration: 320, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" };
+      viewer.classList.add("is-leaving");
+      viewer.animate([{ backgroundColor: shade }, { backgroundColor: "rgba(16, 20, 24, 0)" }], timing);
+      [viewerCaption, viewerClose].forEach(function (part) {
+        part.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+      });
+      viewerImage.animate([{ transform: transform }, { transform: end }], timing).onfinish = closeViewer;
     }
 
     function closeViewer() {
       viewer.hidden = true;
+      viewer.classList.remove("is-leaving");
+      stopViewerAnimations();
+      if (lifted) lifted.classList.remove("is-awaited");
+      lifted = null;
+      viewerImage.onload = null;
       viewerImage.removeAttribute("src");
       wall.querySelectorAll(".kitchen-photo").forEach(function (slot) {
         slot.dataset.paused = "false";
@@ -424,15 +495,16 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     });
 
     viewer.addEventListener("click", function (event) {
-      if (event.target === viewer) closeViewer();
+      if (event.target === viewer) returnPhoto();
     });
 
-    viewerClose.addEventListener("click", closeViewer);
+    viewerClose.addEventListener("click", returnPhoto);
 
     dialog.addEventListener("cancel", function (event) {
-      if (!viewer.hidden) {
+      // Escape puts the photo back; a second one closes the wall, even while the photo is still on its way.
+      if (!viewer.hidden && !viewer.classList.contains("is-leaving")) {
         event.preventDefault();
-        closeViewer();
+        returnPhoto();
       } else if (pin && canAnimate()) {
         event.preventDefault();
         hideGallery();
