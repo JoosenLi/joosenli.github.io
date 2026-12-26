@@ -823,7 +823,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
 <p class="publication-feature__text">
 <strong>ACCELERATION: Sequential-scanning Dual-Energy Computed Tomography Imaging Using High Temporal Image Reconstruction and Temporal Extrapolation</strong><br>
 <strong>Qiaoxin Li</strong>, Dong Liang, Yinsheng Li<br>
-<em>ISBI 2024</em><br>
+<em>ISBI 2024 – Best Paper Finalist (Top 2%)</em><br>
 <a href="https://ieeexplore.ieee.org/document/10635705">[paper]</a>
 </p>
 </div>
