@@ -126,6 +126,10 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     const fragmentCols = 4;
     const assetVersion = "20260620";
     const layouts = ["layout-a", "layout-b", "layout-c"];
+    const panel = dialog.querySelector(".kitchen-gallery__panel");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let pin = null;     // the map pin the open album came out of
+    let flight = null;  // the dashboard photo on its way to the wall
     let nextPhoto = slotCount;
     let timer = null;
     let activeGallery = null;
@@ -155,6 +159,62 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       first.className = largest.className;
       largest.className = place;
       first.dataset.pinned = "true";
+      return first;
+    }
+
+    function canAnimate() {
+      return Boolean(panel.animate) && !calm.matches;
+    }
+
+    // Let the panel grow out of a map pin, or shrink back into it.
+    function zoomPanel(source, opening) {
+      const box = panel.getBoundingClientRect();
+      const at = source.getBoundingClientRect();
+      const origin = (at.left + at.width / 2 - box.left) + "px " + (at.top + at.height / 2 - box.top) + "px";
+      const small = { transformOrigin: origin, transform: "scale(0.03)", opacity: 0.3 };
+      const full = { transformOrigin: origin, transform: "scale(1)", opacity: 1 };
+      return panel.animate(opening ? [small, full] : [full, small], {
+        duration: opening ? 620 : 280,
+        easing: opening ? "cubic-bezier(0.35, 0.7, 0.2, 1)" : "ease-in",
+        fill: opening ? "none" : "forwards"
+      });
+    }
+
+    function endFlight() {
+      if (!flight) return;
+      flight.copy.remove();
+      flight.slot.classList.remove("is-awaited");
+      flight = null;
+    }
+
+    // Fly the photo from the dashboard card to its place on the wall.
+    function flyPhoto(cover, slot) {
+      slot.style.animation = "none";
+      const image = slot.querySelector("img");
+      const from = cover.getBoundingClientRect();
+      const to = image.getBoundingClientRect();
+      if (!cover.naturalWidth || !to.width) return;
+      image.loading = "eager";
+      const scale = Math.min(to.width / cover.naturalWidth, to.height / cover.naturalHeight);
+      const width = cover.naturalWidth * scale;
+      const height = cover.naturalHeight * scale;
+      const copy = cover.cloneNode();
+      copy.className = "life-gallery__flight";
+      dialog.appendChild(copy);
+      slot.classList.add("is-awaited");
+      const current = flight = { copy: copy, slot: slot };
+      const place = function (left, top, w, h) {
+        return { left: left + "px", top: top + "px", width: w + "px", height: h + "px" };
+      };
+      panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+      copy.animate([
+        place(from.left, from.top, from.width, from.height),
+        place(to.left + (to.width - width) / 2, to.top + (to.height - height) / 2, width, height)
+      ], { duration: 650, easing: "cubic-bezier(0.3, 0.75, 0.2, 1)", fill: "forwards" }).onfinish = function () {
+        const land = function () { if (flight === current) endFlight(); };
+        if (image.complete) land();
+        else image.onload = image.onerror = land;
+      };
     }
 
     function renderPhotos(gallery, firstPhoto) {
@@ -188,7 +248,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       wall.querySelectorAll(".kitchen-photo").forEach(function (slot, index) {
         slot.dataset.photoIndex = String(gallery.photos.indexOf(selectedPhotos[index]));
       });
-      if (firstPhoto) pinFirstPhoto();
+      return firstPhoto ? pinFirstPhoto() : null;
     }
 
     function openViewer(slot) {
@@ -319,7 +379,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       timer = null;
     }
 
-    function openGallery(gallery, firstPhoto) {
+    function openGallery(gallery, firstPhoto, cover) {
       stopRotation();
       activeGallery = gallery;
       title.textContent = gallery.title;
@@ -329,25 +389,38 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       } else {
         dialog.setAttribute("open", "");
       }
-      renderPhotos(gallery, firstPhoto);
+      const slot = renderPhotos(gallery, firstPhoto);
+      if (canAnimate()) {
+        if (pin) zoomPanel(pin, true);
+        else if (slot) flyPhoto(cover, slot);
+      }
       startRotation();
+    }
+
+    function hideGallery() {
+      if (!pin || !canAnimate()) {
+        dialog.close();
+      } else if (!dialog.classList.contains("is-leaving")) {
+        dialog.classList.add("is-leaving");
+        zoomPanel(pin, false).onfinish = function () { dialog.close(); };
+      }
     }
 
     openButtons.forEach(function (button) {
       button.addEventListener("click", function () {
         const gallery = galleries[button.dataset.gallery];
         if (!gallery) return;
-        const cover = button.querySelector(".life-card__photos").lastElementChild.src.split("/").pop();
-        openGallery(gallery, gallery.photos.find(function (photo) { return photo.file.split("/").pop() === cover; }));
+        const cover = button.querySelector(".life-card__photos").lastElementChild;
+        const name = cover.src.split("/").pop();
+        pin = null;
+        openGallery(gallery, gallery.photos.find(function (photo) { return photo.file.split("/").pop() === name; }), cover);
       });
     });
 
-    closeButton.addEventListener("click", function () {
-      dialog.close();
-    });
+    closeButton.addEventListener("click", hideGallery);
 
     dialog.addEventListener("click", function (event) {
-      if (event.target === dialog) dialog.close();
+      if (event.target === dialog) hideGallery();
     });
 
     viewer.addEventListener("click", function (event) {
@@ -360,12 +433,18 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       if (!viewer.hidden) {
         event.preventDefault();
         closeViewer();
+      } else if (pin && canAnimate()) {
+        event.preventDefault();
+        hideGallery();
       }
     });
 
     dialog.addEventListener("close", function () {
       closeViewer();
       stopRotation();
+      endFlight();
+      dialog.classList.remove("is-leaving");
+      if (panel.getAnimations) panel.getAnimations().forEach(function (animation) { animation.cancel(); });
     });
 
     // Life Dashboard: fade one card at a time to its next cover photo.
@@ -432,7 +511,10 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
         return b.photos.length - a.photos.length;
       }).forEach(function (album) {
         const total = album.photos.length + (album.photos.length === 1 ? " photo" : " photos");
-        const open = function () {
+        const open = function (event) {
+          // Out of the pin when it is on screen, otherwise out of the button.
+          const at = album.marker.getBoundingClientRect();
+          pin = at.bottom > 0 && at.top < window.innerHeight ? album.marker : event.currentTarget;
           openGallery({
             title: album.country,
             intro: total + ". Click one to enlarge.",
@@ -693,6 +775,23 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
     enlarged.alt = thumbnail.alt;
     dialog.setAttribute('aria-label', thumbnail.alt);
     dialog.showModal();
+    // Grow out of the thumbnail while the picture comes into focus (see poster-focus in _page.scss).
+    const from = thumbnail.getBoundingClientRect();
+    const to = enlarged.getBoundingClientRect();
+    if (!dialog.animate || !to.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const frame = dialog.getBoundingClientRect();
+    dialog.animate([{
+      transformOrigin: `${to.left - frame.left}px ${to.top - frame.top}px`,
+      transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
+      backgroundColor: 'transparent',
+    }, {
+      offset: 0.55,
+      backgroundColor: 'transparent',
+    }, {
+      transformOrigin: `${to.left - frame.left}px ${to.top - frame.top}px`,
+      transform: 'none',
+      backgroundColor: getComputedStyle(dialog).backgroundColor,
+    }], { duration: 850, easing: 'cubic-bezier(0.4, 0.5, 0.2, 1)' });
   }, true);
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {

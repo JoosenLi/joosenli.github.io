@@ -144,6 +144,7 @@ $dark-link    : #8ab8ff;
     .connect-map__canvas > img { filter: brightness(0.88); }
 
     .publication-lightbox img { filter: none; }
+    .publication-lightbox__close { color: $dark-strong; }
 
     .page__content {
       img.only-light { display: none; }

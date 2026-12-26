@@ -158,6 +158,43 @@
     }
   }
 
+  // The poster starts as a soft, blurred Gaussian blob and sharpens as it grows.
+  @media (prefers-reduced-motion: no-preference) {
+    .publication-lightbox[open] {
+      img {
+        -webkit-mask: radial-gradient(closest-side, #000 48%, rgba(#000, 0.6) 65%, rgba(#000, 0.2) 83%, transparent) center / 320% 320% no-repeat;
+        mask: radial-gradient(closest-side, #000 48%, rgba(#000, 0.6) 65%, rgba(#000, 0.2) 83%, transparent) center / 320% 320% no-repeat;
+        animation: poster-focus 1.05s linear backwards;
+      }
+
+      .publication-lightbox__close { animation: soft-in 0.3s ease-out 0.5s both; }
+    }
+
+    .publication-lightbox[open]::backdrop,
+    .kitchen-gallery[open]::backdrop { animation: soft-in 0.3s ease-out both; }
+
+    .kitchen-gallery.is-leaving::backdrop { animation: soft-out 0.26s ease-in both; }
+  }
+
+  // The place on the wall that the flying photo is heading for.
+  .kitchen-photo.is-awaited {
+    &, * {
+      visibility: hidden;
+      transition: none !important;
+    }
+  }
+
+  .life-gallery__flight {
+    position: fixed;
+    z-index: 6;
+    max-width: none;
+    margin: 0;
+    border-radius: 8px;
+    object-fit: cover;
+    pointer-events: none;
+    box-shadow: 0 16px 40px rgba(#000, 0.3);
+  }
+
   .publication-lightbox__close {
     position: absolute;
     top: 4px;
@@ -1720,4 +1757,18 @@
 @keyframes news-text-focus {
   from { opacity: 0; transform: translateX(0.6em); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes poster-focus {
+  from { filter: blur(26px); -webkit-mask-size: 85% 100%; mask-size: 85% 100%; }
+  45% { filter: blur(13px); -webkit-mask-size: 115% 130%; mask-size: 115% 130%; }
+  to { filter: blur(0); -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
+}
+
+@keyframes soft-in {
+  from { opacity: 0; }
+}
+
+@keyframes soft-out {
+  to { opacity: 0; }
 }
