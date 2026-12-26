@@ -583,6 +583,36 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       }
     });
     board.querySelector(".news-board__archive summary span:last-child").textContent = timeline.children.length + " items";
+    Array.prototype.forEach.call(timeline.children, function (item, index) {
+      item.style.setProperty("--i", index);
+    });
+
+    // Slide the archive open and closed; without this it still opens, just at once.
+    const archiveBox = board.querySelector(".news-board__archive");
+    const summary = archiveBox.querySelector("summary");
+    let slide = null;
+    summary.addEventListener("click", function (event) {
+      if (!archiveBox.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      event.preventDefault();
+      const opening = !archiveBox.open || archiveBox.classList.contains("is-closing");
+      const from = archiveBox.offsetHeight;
+      if (slide) slide.cancel();
+      archiveBox.open = true;
+      archiveBox.classList.toggle("is-closing", !opening);
+      const borders = archiveBox.offsetHeight - archiveBox.clientHeight;
+      const to = opening ? archiveBox.offsetHeight : summary.offsetHeight + borders;
+      archiveBox.style.overflow = "hidden";
+      slide = archiveBox.animate(
+        { height: [from + "px", to + "px"] },
+        { duration: opening ? 650 : 320, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)" }
+      );
+      slide.onfinish = function () {
+        slide = null;
+        archiveBox.style.overflow = "";
+        archiveBox.classList.remove("is-closing");
+        if (!opening) archiveBox.open = false;
+      };
+    });
   }());
 </script>
 

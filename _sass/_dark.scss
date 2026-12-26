@@ -172,7 +172,12 @@ $dark-link    : #8ab8ff;
 
       .news-card__tag { background: rgba($dark-link, 0.12); border-color: rgba($dark-link, 0.3); color: $dark-link; }
 
-      .news-board__archive { background: rgba($dark-raised, 0.6); border-color: $dark-line; }
+      .news-board__archive {
+        --timeline-dot: #{$dark-link};
+        --timeline-line: #{rgba($dark-link, 0.3)};
+        background: rgba($dark-raised, 0.6);
+        border-color: $dark-line;
+      }
 
       /* life dashboard */
       .life-dashboard { background: $dark-surface; border-color: $dark-line; }
