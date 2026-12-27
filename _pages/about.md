@@ -16,6 +16,76 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
 
 
 - **Continuous, analytical representations** for MRI reconstruction and simulation
+
+<figure class="approach">
+  <p class="approach__title">A brain is continuous. Voxels are not.</p>
+  <p class="approach__lead">MRI software usually cuts the brain into a grid of voxels. I describe it as one continuous object, linked directly to what the scanner measures.</p>
+  <div class="approach__tabs" role="tablist" aria-label="Two directions" hidden>
+    <button type="button" role="tab" id="approach-tab-1" aria-controls="approach-panel-1" aria-selected="true">Reconstruction<small>from signal to image</small></button>
+    <button type="button" role="tab" id="approach-tab-2" aria-controls="approach-panel-2" aria-selected="false" tabindex="-1">Simulation<small>from brain to signal</small></button>
+  </div>
+  <div class="approach__panels">
+    <div class="approach__panel is-active" id="approach-panel-1" role="tabpanel" aria-labelledby="approach-tab-1">
+      <div class="approach__row">
+        <div class="approach__text"><b>Voxels from the start</b><p>The image is a grid of small blocks.</p></div>
+        <div class="approach__flow"><span class="approach__tile approach__tile--signal"><img src="/images/approach/signal.webp" width="280" height="280" alt="Raw MRI signal" loading="lazy" decoding="async"><small>scanner signal</small></span><span class="approach__track approach__track--square" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile"><img src="/images/approach/voxel.webp" width="280" height="280" alt="A brain image made of voxels" loading="lazy" decoding="async"><small>blocky image</small></span></div>
+      </div>
+      <div class="approach__row">
+        <div class="approach__text"><b>Continuous, but through a grid</b><p>The image is smooth, yet it is still cut into voxels to meet the signal.</p></div>
+        <div class="approach__flow"><span class="approach__tile approach__tile--signal"><img src="/images/approach/signal.webp" width="280" height="280" alt="Raw MRI signal" loading="lazy" decoding="async"><small>scanner signal</small></span><span class="approach__track" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile approach__tile--grid"><img src="/images/approach/voxel.webp" width="280" height="280" alt="The brain cut into voxels" loading="lazy" decoding="async"><small>voxel grid</small></span><span class="approach__track approach__track--square approach__track--image" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile"><img src="/images/approach/smooth.webp" width="280" height="280" alt="A smooth brain image" loading="lazy" decoding="async"><small>smooth image</small></span></div>
+      </div>
+      <div class="approach__row approach__row--ours">
+        <div class="approach__text"><span class="approach__badge">Our approach</span><b>Continuous all the way</b><p>Image and signal are two views of the same object. No grid in between.</p></div>
+        <div class="approach__flow"><span class="approach__tile approach__tile--signal"><img src="/images/approach/signal.webp" width="280" height="280" alt="Raw MRI signal" loading="lazy" decoding="async"><small>scanner signal</small></span><span class="approach__track approach__track--long" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile"><img src="/images/approach/gaussians.webp" width="280" height="280" alt="A brain described by smooth, continuous functions" loading="lazy" decoding="async"><small>continuous brain</small></span></div>
+      </div>
+      <p class="approach__goal"><strong>The goal:</strong> accurate brain images from faster scans.</p>
+    </div>
+    <div class="approach__panel" id="approach-panel-2" role="tabpanel" aria-labelledby="approach-tab-2">
+      <div class="approach__row">
+        <div class="approach__text"><b>Through a grid</b><p>The brain is cut into voxels first, and the grid leaves its own errors in the signal.</p></div>
+        <div class="approach__flow"><span class="approach__tile"><img src="/images/approach/smooth.webp" width="280" height="280" alt="A brain" loading="lazy" decoding="async"><small>brain</small></span><span class="approach__track approach__track--image" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile approach__tile--grid"><img src="/images/approach/voxel.webp" width="280" height="280" alt="The brain cut into voxels" loading="lazy" decoding="async"><small>voxel grid</small></span><span class="approach__track approach__track--square" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile approach__tile--signal"><img src="/images/approach/ghost.webp" width="280" height="280" alt="A simulated signal with errors from the grid" loading="lazy" decoding="async"><small>signal with errors</small></span></div>
+      </div>
+      <div class="approach__row approach__row--ours">
+        <div class="approach__text"><span class="approach__badge">Our approach</span><b>Continuous all the way</b><p>One continuous brain, scanned again and again with any contrast, coils or motion.</p></div>
+        <div class="approach__flow"><span class="approach__tile"><img src="/images/approach/head.webp" width="280" height="280" alt="A head described by smooth, continuous functions" loading="lazy" decoding="async"><small>continuous brain</small></span><span class="approach__track approach__track--long approach__track--back" aria-hidden="true"><i></i><i></i><i></i></span><span class="approach__tile approach__tile--signal"><img src="/images/approach/signal.webp" width="280" height="280" alt="The simulated signal" loading="lazy" decoding="async"><small>clean signal</small></span></div>
+      </div>
+      <p class="approach__goal"><strong>The goal:</strong> test data we can trust to judge new methods.</p>
+    </div>
+  </div>
+</figure>
+<script>
+(function () {
+  const figure = document.querySelector(".approach");
+  const tabs = Array.prototype.slice.call(figure.querySelectorAll("[role=tab]"));
+  figure.querySelector(".approach__tabs").hidden = false;
+  figure.classList.add("is-ready");
+
+  function show(tab) {
+    tabs.forEach(function (other) {
+      const on = other === tab;
+      other.setAttribute("aria-selected", String(on));
+      other.tabIndex = on ? 0 : -1;
+      document.getElementById(other.getAttribute("aria-controls")).classList.toggle("is-active", on);
+    });
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () { show(tab); });
+    tab.addEventListener("keydown", function (event) {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const next = tabs[1 - index];
+      show(next);
+      next.focus();
+    });
+  });
+
+  // The dots move only while the figure is on screen.
+  new IntersectionObserver(function (entries) {
+    figure.classList.toggle("is-playing", entries[entries.length - 1].isIntersecting);
+  }).observe(figure);
+}());
+</script>
+
 - **Joint optimization of non-Cartesian trajectories and physics-driven fMRI reconstruction**
 
 <figure class="research-overview">

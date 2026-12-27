@@ -1,0 +1,280 @@
+/* ==========================================================================
+   APPROACH FIGURE (homepage): with a voxel grid, or continuous all the way.
+   Data flows left to right; it comes out of the grid as little squares.
+   ========================================================================== */
+
+.page__content .approach {
+  --a-signal: #c98a12;
+  --a-image: #1f86b4;
+  --a-grid: #c2453f;
+  --a-line: #c3cad1;
+  --a-text: #4b5359;
+  --a-strong: #262d33;
+  --a-card: #f7f8fa;
+  --a-ours: #eef6fa;
+  --a-border: #dfe3e7;
+
+  display: block;
+  overflow: hidden; // the sliding dots must not widen the page
+  max-width: 760px;
+  margin: 0.6em auto 1.3em;
+  padding: 1em 1.1em 0.9em;
+  border: 1px solid var(--a-border);
+  border-radius: 10px;
+  color: var(--a-text);
+  font-size: 0.92em;
+  line-height: 1.4;
+
+  p { margin: 0; font-size: 1em; }
+  b, strong { color: var(--a-strong); }
+
+  .approach__title {
+    color: var(--a-strong);
+    font-size: 1.22em;
+    font-weight: 700;
+  }
+
+  .approach__lead { margin: 0.2em 0 0.8em; }
+
+  .approach__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.3em;
+    margin-bottom: 0.7em;
+    padding: 0.25em;
+    border-radius: 9px;
+    background: var(--a-card);
+
+    &[hidden] { display: none; }
+
+    button {
+      padding: 0.45em 0.5em;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--a-text);
+      font: inherit;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+
+      small { display: block; font-size: 0.82em; font-weight: 400; }
+
+      &[aria-selected="true"] {
+        background: var(--a-image);
+        color: #fff;
+      }
+
+      &:focus-visible { outline: 2px solid var(--a-image); outline-offset: 2px; }
+    }
+  }
+
+  /* Both panels share one cell, so switching does not move the page. */
+  .approach__panels { display: grid; }
+
+  .approach__panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.55em;
+    min-width: 0;
+  }
+
+  &.is-ready .approach__panel {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-0.7em);
+
+    &.is-active {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  }
+
+  &:not(.is-ready) .approach__panel + .approach__panel { margin-top: 1.2em; }
+
+  .approach__row {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: minmax(0, 13.2em) minmax(0, 1fr);
+    align-items: center;
+    gap: 1em;
+    padding: 0.65em 0.9em;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--a-card);
+  }
+
+  .approach__row--ours {
+    border-color: var(--a-image);
+    background: var(--a-ours);
+  }
+
+  .approach__text {
+    b { display: block; font-size: 1.04em; }
+    p { margin-top: 0.15em; font-size: 0.92em; }
+  }
+
+  .approach__badge {
+    display: inline-block;
+    margin-bottom: 0.25em;
+    padding: 0.08em 0.6em;
+    border-radius: 1em;
+    background: var(--a-image);
+    color: #fff;
+    font-size: 0.76em;
+    font-weight: 700;
+  }
+
+  .approach__flow { display: flex; align-items: center; }
+
+  .approach__tile {
+    flex: 0 0 auto;
+    width: 5.4em;
+    text-align: center;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      border: 2px solid var(--a-image);
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    small {
+      display: block;
+      margin: 0.25em -2em 0;
+      font-size: 0.8em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+  }
+
+  .approach__tile--signal img { border-color: var(--a-signal); }
+
+  .approach__tile--grid {
+    width: 4em;
+
+    img { border: 2px dashed var(--a-grid); }
+    small { color: var(--a-grid); font-weight: 700; }
+  }
+
+  /* Only two rows here, so the pictures can be larger. */
+  #approach-panel-2 .approach__tile { width: 7em; }
+  #approach-panel-2 .approach__tile--grid { width: 5em; }
+
+  .approach__track {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 1.6em;
+    height: 1em;
+    margin: 0 0.45em 1.3em;
+
+    &:before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 1px);
+      right: 6px;
+      left: 0;
+      height: 2px;
+      background: var(--a-line);
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      top: calc(50% - 5px);
+      right: 0;
+      border: 5px solid transparent;
+      border-right-width: 0;
+      border-left: 8px solid var(--a-line);
+    }
+
+    /* Each i is as wide as the track and slides along it, carrying one dot. */
+    i {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+
+      &:before {
+        content: "";
+        position: absolute;
+        top: calc(50% - 4px);
+        left: -4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--dot, var(--a-signal));
+      }
+    }
+  }
+
+  .approach__track--image { --dot: var(--a-image); }
+  .approach__track--square i:before { border-radius: 1px; }
+
+  .approach__goal { padding: 0.1em 0.2em 0; text-align: center; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .approach__track i { animation: approach-flow var(--t, 2.4s) linear infinite paused; }
+    .approach__track i:nth-child(2) { animation-delay: calc(var(--t, 2.4s) / -3); }
+    .approach__track i:nth-child(3) { animation-delay: calc(var(--t, 2.4s) / -1.5); }
+    .approach__track--long i:before { animation: approach-turn var(--t, 2.4s) linear infinite paused; animation-delay: inherit; }
+    .approach__track--back i:before { animation-direction: reverse; }
+    &.is-playing .approach__panel.is-active i,
+    &.is-playing .approach__panel.is-active i:before { animation-play-state: running; }
+  }
+
+  @include breakpoint(max-width $small) {
+    padding: 0.85em 0.75em 0.8em;
+
+    .approach__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55em;
+      padding: 0.65em 0.7em;
+    }
+
+    .approach__tile,
+    #approach-panel-2 .approach__tile { width: 4.9em; }
+
+    .approach__tile--grid,
+    #approach-panel-2 .approach__tile--grid { width: 3.9em; }
+
+    &.is-ready .approach__panel:not(.is-active) { display: none; }
+  }
+}
+
+@keyframes approach-flow {
+  0% { opacity: 0; transform: translateX(0); }
+  12%, 86% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+/* Along the direct path the signal turns smoothly into the image, or back. */
+@keyframes approach-turn {
+  0%, 25% { background: var(--a-signal); }
+  75%, 100% { background: var(--a-image); }
+}
+
+@media screen {
+  html[data-theme="dark"] .page__content .approach {
+    --a-signal: #ecb84f;
+    --a-image: #5bbde0;
+    --a-grid: #ff8087;
+    --a-line: #4a5866;
+    --a-text: #b6c1cc;
+    --a-strong: #edf2f7;
+    --a-card: #1a222c;
+    --a-ours: #14283a;
+    --a-border: rgba(255, 255, 255, 0.13);
+
+    .approach__badge,
+    .approach__tabs button[aria-selected="true"] { color: #0b1219; }
+  }
+}
