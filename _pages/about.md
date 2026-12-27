@@ -15,7 +15,7 @@ redirect_from:
 My research centers on **deep learning for accelerated whole-brain, high-resolution functional MRI reconstruction**, with a particular emphasis on combining self-supervised learning and transfer learning with physical modeling of MRI reconstruction. My main research interests include:
 
 
-- **Deep learning-based reconstruction** from undersampled medical imaging data
+- **Continuous, analytical representations** for MRI reconstruction and simulation
 - **Joint optimization of non-Cartesian trajectories and physics-driven fMRI reconstruction**
 
 <figure class="research-overview">
