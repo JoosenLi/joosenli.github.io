@@ -163,11 +163,11 @@
     small { color: var(--a-grid); font-weight: 700; }
   }
 
-  /* Only two rows here, so the pictures can be larger. */
   #approach-panel-2 {
-    --tile: 5.4em;
+    --tile: 4.7em;
 
-    .approach__row { align-content: center; gap: 1em; }
+    .approach__row { align-content: center; gap: 0.35em; padding-block: 0.45em; }
+    .approach__scan { margin-bottom: 0.35em; }
     .approach__track { min-width: 1.8em; }
     .approach__track--first { flex: 0 0 var(--first); }
   }
@@ -425,10 +425,58 @@
     small { display: block; margin-top: 0.2em; font-size: 0.68em; line-height: 1.2; }
   }
 
-  .approach__row--loop:not(.approach__row--ours) .approach__knob--motion {
+  .approach__knob--error {
+    width: 4.7em;
+
     img { border-color: var(--a-grid); }
-    small { color: var(--a-grid); font-weight: 700; }
+
+    em { display: block; color: var(--a-grid); font-style: normal; font-weight: 700; }
   }
+
+  /* The inverse crime: a 1D object seen by a simulated test and by a real scan. */
+  .approach__row--problem {
+    border: 1px dashed var(--a-grid);
+    background: none;
+
+    .approach__badge { background: var(--a-grid); }
+  }
+
+  .approach__cases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.6em;
+  }
+
+  .approach__case {
+    p { margin: 0 0 0.3em; font-size: 0.86em; }
+    > div { display: flex; align-items: flex-start; gap: 0.3em; }
+  }
+
+  .approach__to { margin-top: 0.3em; opacity: 0.7; }
+
+  .approach__plot {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+
+    svg {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      background: var(--a-card);
+    }
+
+    path { fill: none; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+    .p-axis { stroke: var(--a-line); stroke-width: 1; }
+    .p-grid { stroke: var(--a-grid); }
+    .p-object { stroke: var(--a-image); }
+    .p-signal { stroke: var(--a-signal); stroke-width: 1.6; }
+    .p-dots { stroke: var(--a-signal); stroke-width: 5; }
+    .p-ring { fill: var(--a-grid); stroke: var(--a-grid); stroke-width: 1.4; }
+
+    small { display: block; margin-top: 0.2em; font-size: 0.74em; line-height: 1.2; }
+  }
+
 
   /* From what is simulated to the signal, instead of back to what is optimized. */
   .approach__back--forward {
@@ -508,6 +556,9 @@
       .approach__scan { order: 1; flex: 1 0 100%; margin: 0.4em 0 0.3em; > span { justify-content: space-between; } }
       .approach__scan + .approach__track { display: none; }
       .approach__knob small { font-size: 0.6em; }
+
+      .approach__knob--error { width: 4.3em; }
+      .approach__cases { grid-template-columns: minmax(0, 1fr); gap: 0.7em; }
 
       .approach__back--errors small span { display: none; }
 
