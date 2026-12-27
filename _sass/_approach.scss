@@ -7,6 +7,7 @@
   --a-signal: #c98a12;
   --a-image: #1f86b4;
   --a-grid: #c2453f;
+  --a-update: #6a55c9;
   --a-line: #c3cad1;
   --a-text: #4b5359;
   --a-strong: #262d33;
@@ -162,8 +163,12 @@
   }
 
   /* Only two rows here, so the pictures can be larger. */
-  #approach-panel-2 .approach__tile { width: 7em; }
-  #approach-panel-2 .approach__tile--grid { width: 5em; }
+  #approach-panel-2 {
+    .approach__row { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0.8em; }
+    .approach__flow { padding: 0 1em; }
+    .approach__tile { width: 8.4em; }
+    .approach__tile--grid { width: 6em; }
+  }
 
   .approach__track {
     position: relative;
@@ -215,6 +220,178 @@
   .approach__track--image { --dot: var(--a-image); }
   .approach__track--square i:before { border-radius: 1px; }
 
+  /* Reconstruction: what is optimized, and the way back from the comparison to it. */
+  --tile: 4.5em;
+  --compare: 5em;
+
+  .approach__row--loop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5em;
+    padding: 0.55em 0.9em 0.6em;
+
+    .approach__text b { display: inline; }
+
+    .approach__badge { margin: 0 0.35em 0 0; vertical-align: 0.08em; }
+
+    .approach__tile { width: var(--tile); }
+  }
+
+  .approach__loop {
+    position: relative;
+    padding-bottom: 1.15em;
+  }
+
+  .approach__tile--prediction img { border-color: var(--a-signal); border-style: dashed; }
+
+  /* a caption too wide for the first tile starts at its left edge */
+  .approach__row--loop .approach__tile:first-child small { margin-left: 0; text-align: left; }
+
+  /* one set of parameters, seen as an image and as k-space */
+  .approach__dual {
+    flex: 0 0 auto;
+    text-align: center;
+
+    > small { display: block; margin-top: 0.25em; font-size: 0.8em; line-height: 1.2; white-space: nowrap; }
+
+    .approach__tile {
+      position: relative;
+
+      small,
+      &:first-child small {
+        position: absolute;
+        right: 0;
+        bottom: 5px;
+        left: 0;
+        margin: 0;
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+        text-shadow: 0 0 3px #000, 0 0 3px #000;
+      }
+    }
+  }
+
+  .approach__views { display: flex; align-items: center; gap: 0.3em; }
+
+  .approach__equals { color: var(--a-image); font-size: 1.2em; font-weight: 700; line-height: 1; }
+
+  .approach__compare {
+    position: relative;
+    flex: 0 0 var(--compare);
+    align-self: stretch;
+
+    /* a line with an arrowhead at both ends */
+    &:before {
+      content: "";
+      position: absolute;
+      top: calc(var(--tile) / 2 - 1px);
+      right: 0.75em;
+      left: 0.75em;
+      height: 2px;
+      background: var(--a-signal);
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      top: calc(var(--tile) / 2 - 5px);
+      right: 0.45em;
+      left: 0.45em;
+      height: 10px;
+      background:
+        linear-gradient(to bottom right, transparent 50%, var(--a-signal) 50%) 0 0 / 8px 5px no-repeat,
+        linear-gradient(to top right, transparent 50%, var(--a-signal) 50%) 0 100% / 8px 5px no-repeat,
+        linear-gradient(to bottom left, transparent 50%, var(--a-signal) 50%) 100% 0 / 8px 5px no-repeat,
+        linear-gradient(to top left, transparent 50%, var(--a-signal) 50%) 100% 100% / 8px 5px no-repeat;
+    }
+
+    small {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% - var(--tile) / 2 + 0.35em);
+      left: 0;
+      color: var(--a-signal);
+      font-size: 0.8em;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+  }
+
+  .approach__compare--long { flex: 1 1 auto; }
+
+  .approach__back {
+    position: absolute;
+    right: calc(var(--tile) + var(--compare) / 2 - 1px);
+    bottom: 0.3em;
+    left: calc(var(--tile) / 2);
+    height: 0.6em;
+    border: 2px dashed var(--a-update);
+    border-top: 0;
+
+    /* arrowhead at what is being optimized */
+    &:before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -6px;
+      border: 5px solid transparent;
+      border-top-width: 0;
+      border-bottom: 8px solid var(--a-update);
+    }
+
+    /* up to the comparison */
+    &:after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: 100%;
+      height: calc(var(--tile) / 2 + 0.75em);
+      border-right: 2px dashed var(--a-update);
+    }
+
+    small {
+      position: absolute;
+      z-index: 1;
+      bottom: -0.65em;
+      left: 50%;
+      padding: 0 0.6em;
+      background: var(--row, var(--a-card));
+      color: var(--a-update);
+      font-size: 0.8em;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      transform: translateX(-50%);
+    }
+
+    i {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+
+      &:before {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: -4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--a-update);
+      }
+    }
+  }
+
+  .approach__row--ours { --row: var(--a-ours); }
+
+  .approach__back--direct {
+    right: calc(var(--tile) / 2);
+    left: calc(var(--tile) + 0.9em);
+
+    &:after { display: none; }
+  }
+
   .approach__goal { padding: 0.1em 0.2em 0; text-align: center; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -223,6 +400,7 @@
     .approach__track i:nth-child(3) { animation-delay: calc(var(--t, 2.4s) / -1.5); }
     .approach__track--long i:before { animation: approach-turn var(--t, 2.4s) linear infinite paused; animation-delay: inherit; }
     .approach__track--back i:before { animation-direction: reverse; }
+    .approach__back i { animation: approach-flow 3.6s linear infinite reverse paused; }
     &.is-playing .approach__panel.is-active i,
     &.is-playing .approach__panel.is-active i:before { animation-play-state: running; }
   }
@@ -239,6 +417,41 @@
 
     .approach__tile--grid,
     #approach-panel-2 .approach__tile--grid { width: 3.9em; }
+
+    #approach-panel-2 .approach__flow { padding: 0; }
+
+    --tile: 3.1em;
+    --compare: 3.1em;
+
+    .approach__row--loop {
+      padding: 0.6em 0.6em 0.65em;
+
+      .approach__track { min-width: 0.9em; margin-inline: 0.2em; margin-bottom: 1.9em; }
+      .approach__tile { width: var(--tile); }
+
+      .approach__tile small {
+        min-height: 2.4em;
+        margin-inline: -0.45em;
+        font-size: 0.62em;
+        white-space: normal;
+      }
+
+      .approach__compare small { font-size: 0.62em; }
+      .approach__back:after { height: calc(var(--tile) / 2 + 1.35em); }
+      .approach__track i + i { display: none; } // room for one dot only
+
+      .approach__tile:first-child small { margin-left: -0.45em; text-align: center; }
+
+      .approach__dual {
+        > small { min-height: 2.4em; font-size: 0.62em; }
+
+        .approach__tile small,
+        .approach__tile:first-child small { min-height: 0; margin: 0; font-size: 0.6em; }
+      }
+
+      .approach__equals { font-size: 0.9em; }
+      .approach__views { gap: 0.15em; }
+    }
 
     &.is-ready .approach__panel:not(.is-active) { display: none; }
   }
@@ -261,6 +474,7 @@
     --a-signal: #ecb84f;
     --a-image: #5bbde0;
     --a-grid: #ff8087;
+    --a-update: #a99bff;
     --a-line: #4a5866;
     --a-text: #b6c1cc;
     --a-strong: #edf2f7;
