@@ -857,13 +857,13 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`,
       backgroundColor: 'transparent',
     }, {
-      offset: 0.55,
+      offset: 0.4,
       backgroundColor: 'transparent',
     }, {
       transformOrigin: `${to.left - frame.left}px ${to.top - frame.top}px`,
       transform: 'none',
       backgroundColor: getComputedStyle(dialog).backgroundColor,
-    }], { duration: 850, easing: 'cubic-bezier(0.4, 0.5, 0.2, 1)' });
+    }], { duration: 320, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)' });
   }, true);
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {

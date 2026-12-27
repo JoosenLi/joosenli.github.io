@@ -158,16 +158,12 @@
     }
   }
 
-  // The poster starts as a soft, blurred Gaussian blob and sharpens as it grows.
+  // The poster comes into focus as it grows. Kept short, with one light blur, so that it stays smooth.
   @media (prefers-reduced-motion: no-preference) {
     .publication-lightbox[open] {
-      img {
-        -webkit-mask: radial-gradient(closest-side, #000 48%, rgba(#000, 0.6) 65%, rgba(#000, 0.2) 83%, transparent) center / 320% 320% no-repeat;
-        mask: radial-gradient(closest-side, #000 48%, rgba(#000, 0.6) 65%, rgba(#000, 0.2) 83%, transparent) center / 320% 320% no-repeat;
-        animation: poster-focus 1.05s linear backwards;
-      }
+      img { animation: poster-focus 0.38s ease-out backwards; }
 
-      .publication-lightbox__close { animation: soft-in 0.3s ease-out 0.5s both; }
+      .publication-lightbox__close { animation: soft-in 0.15s ease-out 0.2s both; }
     }
 
     .publication-lightbox[open]::backdrop,
@@ -1760,9 +1756,8 @@
 }
 
 @keyframes poster-focus {
-  from { filter: blur(26px); -webkit-mask-size: 85% 100%; mask-size: 85% 100%; }
-  45% { filter: blur(13px); -webkit-mask-size: 115% 130%; mask-size: 115% 130%; }
-  to { filter: blur(0); -webkit-mask-size: 320% 320%; mask-size: 320% 320%; }
+  from { filter: blur(10px); }
+  to { filter: blur(0); }
 }
 
 @keyframes soft-in {
