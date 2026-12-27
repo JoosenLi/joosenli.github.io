@@ -17,8 +17,15 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
 
 - **Continuous, analytical representations** for MRI reconstruction and simulation
 
+<div class="explainer">
+<button class="explainer__open" type="button" aria-haspopup="dialog">
+  <span class="explainer__thumb explainer__thumb--split" aria-hidden="true"><img src="/images/approach/smooth.webp" width="280" height="280" alt="" loading="lazy" decoding="async"><img src="/images/approach/voxel.webp" width="280" height="280" alt="" loading="lazy" decoding="async"></span>
+  <span class="explainer__text"><b>A brain is continuous. Voxels are not.</b>I describe the brain as one continuous object, linked directly to what the scanner measures.<span class="explainer__more">Explore the interactive view <i aria-hidden="true">→</i></span></span>
+</button>
+<dialog class="explainer__dialog" aria-labelledby="approach-title">
+<button class="explainer__close" type="button" aria-label="Close">×</button>
 <figure class="approach">
-  <p class="approach__title">A brain is continuous. Voxels are not.</p>
+  <p class="approach__title" id="approach-title">A brain is continuous. Voxels are not.</p>
   <p class="approach__lead">MRI software usually cuts the brain into a grid of voxels. I describe it as one continuous object, linked directly to what the scanner measures.</p>
   <div class="approach__tabs" role="tablist" aria-label="Two directions" hidden>
     <button type="button" role="tab" id="approach-tab-1" aria-controls="approach-panel-1" aria-selected="true">Reconstruction<small>from signal to image</small></button>
@@ -53,11 +60,20 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
     </div>
   </div>
 </figure>
+</dialog>
+</div>
 
 - **Joint optimization of non-Cartesian trajectories and physics-driven fMRI reconstruction**
 
+<div class="explainer">
+<button class="explainer__open" type="button" aria-haspopup="dialog">
+  <span class="explainer__thumb explainer__thumb--steps" aria-hidden="true"><img src="/images/pipeline/scanner.webp" width="146" height="112" alt="" loading="lazy" decoding="async"><span class="explainer__focus"><img src="/images/pipeline/algorithm.webp" width="97" height="77" alt="" loading="lazy" decoding="async"></span><img src="/images/pipeline/activation.webp" width="99" height="86" alt="" loading="lazy" decoding="async"></span>
+  <span class="explainer__text"><b>The location of fMRI reconstruction</b>From task to findings, everything we learn from fMRI passes through reconstruction.<span class="explainer__more">Explore the interactive view <i aria-hidden="true">→</i></span></span>
+</button>
+<dialog class="explainer__dialog" aria-labelledby="pipeline-title">
+<button class="explainer__close" type="button" aria-label="Close">×</button>
 <figure class="pipeline">
-  <p class="pipeline__title">The location of fMRI reconstruction</p>
+  <p class="pipeline__title" id="pipeline-title">The location of fMRI reconstruction</p>
   <p class="pipeline__lead">Everything we learn from fMRI passes through it. Select a step to look inside.</p>
   <div class="pipeline__steps" role="tablist" aria-label="From task to downstream uses">
     <button type="button" role="tab" id="pipeline-tab-1" aria-controls="pipeline-panel-1" aria-selected="false" tabindex="-1" style="--c: var(--p1)"><span class="pipeline__icon"><img src="/images/pipeline/monitor.webp" width="89" height="79" alt="" loading="lazy" decoding="async"></span><span class="pipeline__name">Task / Stimuli</span><span class="pipeline__field">biology</span></button>
@@ -95,6 +111,8 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
   </div>
   <p class="pipeline__goal"><strong>Reconstruction quality directly shapes all downstream inferences and decisions.</strong></p>
 </figure>
+</dialog>
+</div>
 <script>
 (function () {
   // The two figures of the research interests: tabs, and motion only while on screen.
@@ -127,6 +145,64 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
     new IntersectionObserver(function (entries) {
       figure.classList.toggle("is-playing", entries[entries.length - 1].isIntersecting);
     }).observe(figure);
+  });
+
+  // Each figure opens out of its small card, and goes back into it.
+  document.querySelectorAll(".explainer").forEach(function (box) {
+    const open = box.querySelector(".explainer__open");
+    const thumb = box.querySelector(".explainer__thumb");
+    const dialog = box.querySelector(".explainer__dialog");
+
+    function move(opening) {
+      if (!dialog.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
+      const from = thumb.getBoundingClientRect();
+      const to = dialog.getBoundingClientRect();
+      const small = {
+        transform: "translate(" + (from.left + from.width / 2 - to.left - to.width / 2) + "px, " +
+          (from.top + from.height / 2 - to.top - to.height / 2) + "px) scale(" + from.width / to.width + ")",
+        opacity: 0
+      };
+      const full = { transform: "none", opacity: 1 };
+      return dialog.animate(opening ? [small, full] : [full, small], {
+        duration: opening ? 420 : 240,
+        easing: opening ? "cubic-bezier(0.25, 0.8, 0.25, 1)" : "ease-in",
+        fill: opening ? "none" : "forwards"
+      });
+    }
+
+    function hide() {
+      if (dialog.classList.contains("is-leaving")) return;
+      const leaving = move(false);
+      if (!leaving) {
+        dialog.close();
+        return;
+      }
+      dialog.classList.add("is-leaving");
+      leaving.onfinish = function () { dialog.close(); };
+    }
+
+    open.addEventListener("click", function () {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      move(true);
+    });
+    box.querySelector(".explainer__close").addEventListener("click", hide);
+    dialog.addEventListener("click", function (event) {
+      if (event.target !== dialog) return;
+      const area = dialog.getBoundingClientRect();
+      const inside = event.clientX >= area.left && event.clientX <= area.right &&
+        event.clientY >= area.top && event.clientY <= area.bottom;
+      if (!inside) hide();
+    });
+    dialog.addEventListener("cancel", function (event) {
+      if (dialog.classList.contains("is-leaving")) return;
+      event.preventDefault();
+      hide();
+    });
+    dialog.addEventListener("close", function () {
+      dialog.classList.remove("is-leaving");
+      if (dialog.getAnimations) dialog.getAnimations().forEach(function (animation) { animation.cancel(); });
+    });
   });
 }());
 </script>
