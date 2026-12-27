@@ -136,7 +136,7 @@
 
     &::backdrop { background: rgba(0, 0, 0, 0.6); }
 
-    figure { margin: 0 auto; }
+    figure { clear: both; width: 100%; margin: 0 auto; }
 
     .approach__title,
     .pipeline__title { padding-right: 2em; }
