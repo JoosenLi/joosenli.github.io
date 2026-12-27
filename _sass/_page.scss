@@ -161,9 +161,9 @@
   // The poster comes into focus as it grows. Kept short, with one light blur, so that it stays smooth.
   @media (prefers-reduced-motion: no-preference) {
     .publication-lightbox[open] {
-      img { animation: poster-focus 0.38s ease-out backwards; }
+      img { animation: poster-focus 0.56s ease-out backwards; }
 
-      .publication-lightbox__close { animation: soft-in 0.15s ease-out 0.2s both; }
+      .publication-lightbox__close { animation: soft-in 0.2s ease-out 0.3s both; }
     }
 
     .publication-lightbox[open]::backdrop,

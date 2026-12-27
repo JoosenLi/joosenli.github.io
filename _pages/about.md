@@ -863,7 +863,7 @@ You can find my **[CV](/files/CV-Qiaoxin.pdf)**, my **[LinkedIn](https://www.lin
       transformOrigin: `${to.left - frame.left}px ${to.top - frame.top}px`,
       transform: 'none',
       backgroundColor: getComputedStyle(dialog).backgroundColor,
-    }], { duration: 320, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)' });
+    }], { duration: 500, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)' });
   }, true);
   dialog.querySelector('button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
