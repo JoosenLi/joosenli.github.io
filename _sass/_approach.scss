@@ -12,15 +12,11 @@
   --a-strong: #262d33;
   --a-card: #f7f8fa;
   --a-ours: #eef6fa;
-  --a-border: #dfe3e7;
 
   display: block;
   overflow: hidden; // the sliding dots must not widen the page
   max-width: 760px;
-  margin: 0.6em auto 1.3em;
-  padding: 1em 1.1em 0.9em;
-  border: 1px solid var(--a-border);
-  border-radius: 10px;
+  margin: 0.8em auto 1.4em;
   color: var(--a-text);
   font-size: 0.92em;
   line-height: 1.4;
@@ -232,8 +228,6 @@
   }
 
   @include breakpoint(max-width $small) {
-    padding: 0.85em 0.75em 0.8em;
-
     .approach__row {
       grid-template-columns: minmax(0, 1fr);
       gap: 0.55em;
@@ -272,7 +266,6 @@
     --a-strong: #edf2f7;
     --a-card: #1a222c;
     --a-ours: #14283a;
-    --a-border: rgba(255, 255, 255, 0.13);
 
     .approach__badge,
     .approach__tabs button[aria-selected="true"] { color: #0b1219; }

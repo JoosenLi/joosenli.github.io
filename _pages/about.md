@@ -53,45 +53,83 @@ My research centers on **deep learning for accelerated whole-brain, high-resolut
     </div>
   </div>
 </figure>
-<script>
-(function () {
-  const figure = document.querySelector(".approach");
-  const tabs = Array.prototype.slice.call(figure.querySelectorAll("[role=tab]"));
-  figure.querySelector(".approach__tabs").hidden = false;
-  figure.classList.add("is-ready");
-
-  function show(tab) {
-    tabs.forEach(function (other) {
-      const on = other === tab;
-      other.setAttribute("aria-selected", String(on));
-      other.tabIndex = on ? 0 : -1;
-      document.getElementById(other.getAttribute("aria-controls")).classList.toggle("is-active", on);
-    });
-  }
-
-  tabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () { show(tab); });
-    tab.addEventListener("keydown", function (event) {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      const next = tabs[1 - index];
-      show(next);
-      next.focus();
-    });
-  });
-
-  // The dots move only while the figure is on screen.
-  new IntersectionObserver(function (entries) {
-    figure.classList.toggle("is-playing", entries[entries.length - 1].isIntersecting);
-  }).observe(figure);
-}());
-</script>
 
 - **Joint optimization of non-Cartesian trajectories and physics-driven fMRI reconstruction**
 
-<figure class="research-overview">
-  <img class="only-light" src="/images/location-fMRI-Reconstruction.png" alt="Overview of the role of fMRI reconstruction in the imaging and analysis pipeline">
-  <img class="only-dark" src="/images/location-fMRI-Reconstruction-dark.webp" alt="Overview of the role of fMRI reconstruction in the imaging and analysis pipeline">
+<figure class="pipeline">
+  <p class="pipeline__title">The location of fMRI reconstruction</p>
+  <p class="pipeline__lead">Everything we learn from fMRI passes through it. Select a step to look inside.</p>
+  <div class="pipeline__steps" role="tablist" aria-label="From task to downstream uses">
+    <button type="button" role="tab" id="pipeline-tab-1" aria-controls="pipeline-panel-1" aria-selected="false" tabindex="-1" style="--c: var(--p1)"><span class="pipeline__icon"><img src="/images/pipeline/monitor.webp" width="89" height="79" alt="" loading="lazy" decoding="async"></span><span class="pipeline__name">Task / Stimuli</span><span class="pipeline__field">biology</span></button>
+    <button type="button" role="tab" id="pipeline-tab-2" aria-controls="pipeline-panel-2" aria-selected="false" tabindex="-1" style="--c: var(--p2)"><span class="pipeline__icon"><img src="/images/pipeline/brain.webp" width="154" height="134" alt="" loading="lazy" decoding="async"></span><span class="pipeline__name">Brain &amp; BOLD</span><span class="pipeline__field">biology</span></button>
+    <button type="button" role="tab" id="pipeline-tab-3" aria-controls="pipeline-panel-3" aria-selected="false" tabindex="-1" style="--c: var(--p3)"><span class="pipeline__icon"><img src="/images/pipeline/scanner.webp" width="146" height="112" alt="" loading="lazy" decoding="async"></span><span class="pipeline__name">Acquisition</span><span class="pipeline__field">physics</span></button>
+    <button type="button" role="tab" id="pipeline-tab-4" aria-controls="pipeline-panel-4" aria-selected="true" style="--c: var(--p4)"><span class="pipeline__icon"><img src="/images/pipeline/algorithm.webp" width="97" height="77" alt="" loading="lazy" decoding="async"></span><span class="pipeline__name">Reconstruction</span><span class="pipeline__field">computation</span></button>
+    <button type="button" role="tab" id="pipeline-tab-5" aria-controls="pipeline-panel-5" aria-selected="false" tabindex="-1" style="--c: var(--p5)"><span class="pipeline__icon"><img src="/images/pipeline/activation.webp" width="99" height="86" alt="" loading="lazy" decoding="async"></span><span class="pipeline__name">Downstream uses</span><span class="pipeline__field">inference / ML</span></button>
+    <span class="pipeline__link" aria-hidden="true" style="left: 20%; --c: var(--p1)"><i style="animation-delay: 0.00s"></i></span>
+    <span class="pipeline__link" aria-hidden="true" style="left: 40%; --c: var(--p2)"><i style="animation-delay: 0.95s"></i></span>
+    <span class="pipeline__link" aria-hidden="true" style="left: 60%; --c: var(--p3)"><i style="animation-delay: 1.90s"></i></span>
+    <span class="pipeline__link" aria-hidden="true" style="left: 80%; --c: var(--p4)"><i style="animation-delay: 2.85s"></i></span>
+    <span class="pipeline__bottleneck" aria-hidden="true"><span>Information bottleneck</span></span>
+  </div>
+  <div class="pipeline__panels">
+    <div class="pipeline__panel" id="pipeline-panel-1" role="tabpanel" aria-labelledby="pipeline-tab-1" style="--c: var(--p1)">
+      <p class="pipeline__heading"><b>1. Task / Stimuli</b>: a block or event-related design engages the brain</p>
+      <div class="pipeline__body"><div class="pipeline__item"><div class="pipeline__pictures"><img src="/images/pipeline/checkerboard.webp" width="74" height="55" alt="" loading="lazy" decoding="async"><img src="/images/pipeline/monitor.webp" width="89" height="79" alt="" loading="lazy" decoding="async"></div><b>Visual</b></div><div class="pipeline__item"><div class="pipeline__pictures"><img src="/images/pipeline/hand.webp" width="117" height="74" alt="" loading="lazy" decoding="async"></div><b>Motor</b></div><div class="pipeline__item"><div class="pipeline__pictures"><img src="/images/pipeline/rest.webp" width="96" height="79" alt="" loading="lazy" decoding="async"></div><b>Resting state</b></div></div>
+    </div>
+    <div class="pipeline__panel" id="pipeline-panel-2" role="tabpanel" aria-labelledby="pipeline-tab-2" style="--c: var(--p2)">
+      <p class="pipeline__heading"><b>2. Brain &amp; BOLD signal</b>: active regions change the blood oxygen level</p>
+      <div class="pipeline__body pipeline__body--column"><div class="pipeline__item pipeline__item--plot"><svg viewBox="0 0 156 70" aria-hidden="true"><path d="M2 62H152m-6 -4l6 4l-6 4" stroke="var(--p-line)"/><path class="pipeline__draw" pathLength="1" d="M8 62V28M18 62V18M24 62V44M40 62V50M52 62V22M56 62V22M68 62V52M82 62V42M96 62V46M100 62V16M112 62V38M126 62V50M138 62V44"/></svg><b>Neural activity</b></div><span class="pipeline__arrow" aria-hidden="true">→</span><div class="pipeline__item pipeline__item--plot"><svg viewBox="0 0 156 70" aria-hidden="true"><path d="M2 62H152m-6 -4l6 4l-6 4" stroke="var(--p-line)"/><path class="pipeline__draw" pathLength="1" d="M8 62C28 62 34 14 54 14C80 14 84 62 146 61"/></svg><b>Hemodynamic response (HRF)</b></div><span class="pipeline__arrow" aria-hidden="true">→</span><div class="pipeline__item pipeline__item--plot"><svg viewBox="0 0 156 70" aria-hidden="true"><path d="M2 62H152m-6 -4l6 4l-6 4" stroke="var(--p-line)"/><path class="pipeline__draw" pathLength="1" d="M5.0 34.2L7.5 37.9L9.9 35.7L12.4 38.9L14.8 44.5L17.2 45.9L19.7 53.3L22.2 45.2L24.6 44.6L27.1 39.9L29.5 35.8L32.0 36.1L34.4 38.2L36.9 40.5L39.3 42.4L41.8 52.9L44.2 52.5L46.7 38.4L49.1 37.7L51.6 32.4L54.0 28.8L56.5 35.9L58.9 32.4L61.4 20.2L63.8 23.7L66.2 22.8L68.7 17.3L71.2 14.7L73.6 14.6L76.1 18.0L78.5 18.4L81.0 21.7L83.4 34.1L85.9 28.8L88.3 25.3L90.8 26.3L93.2 34.7L95.7 31.2L98.1 40.8L100.6 33.0L103.0 29.1L105.5 32.0L107.9 29.7L110.4 29.6L112.8 35.5L115.3 41.3L117.7 42.0L120.2 40.3L122.6 47.8L125.1 47.8L127.5 44.1L129.9 49.1L132.4 40.7L134.9 40.1L137.3 42.1L139.8 39.5L142.2 34.2L144.7 35.1L147.1 30.5L149.6 26.6"/></svg><b>BOLD signal</b></div></div>
+    </div>
+    <div class="pipeline__panel" id="pipeline-panel-3" role="tabpanel" aria-labelledby="pipeline-tab-3" style="--c: var(--p3)">
+      <p class="pipeline__heading"><b>3. Acquisition</b>: MR physics turns that signal into k-space samples</p>
+      <div class="pipeline__body"><div class="pipeline__sequence"><b>fMRI sequence (example: EPI)</b><span>RF</span><svg viewBox="0 0 260 24" aria-hidden="true" style="--c:var(--p-text)"><path d="M4.0 12.0L18.0 12.0L18.0 12.0L19.2 12.0L20.5 11.9L21.8 11.8L23.0 12.0L24.2 12.8L25.5 14.1L26.8 14.4L28.0 12.0L29.2 7.2L30.5 3.6L31.8 5.2L33.0 12.0L34.2 18.8L35.5 20.4L36.8 16.8L38.0 12.0L39.2 9.6L40.5 9.9L41.8 11.2L43.0 12.0L44.2 12.2L45.5 12.1L46.8 12.0L48.0 12.0L256.0 12.0"/></svg><span>Slice select</span><svg viewBox="0 0 260 24" aria-hidden="true" style="--c:var(--p4)"><path d="M4 19H34l3 -14h16l3 14H84l3 -14h16l3 14H134l3 -14h16l3 14H256"/></svg><span>Phase encode</span><svg viewBox="0 0 260 24" aria-hidden="true" style="--c:var(--p5)"><path d="M4 12H46l7 -8l7 16l7 -8l7 -8l7 16l7 -8l7 -8l7 16l7 -8l7 -8l7 16l7 -8l7 -8l7 16l7 -8l7 -8l7 16l7 -8H214l4 -9l4 9H256"/></svg><span>Readout</span><svg viewBox="0 0 260 24" aria-hidden="true" style="--c:var(--p-text)"><path d="M4.0 12.0L150.0 12.0L150.0 12.0L151.1 12.0L152.2 12.0L153.3 12.0L154.4 12.0L155.5 12.1L156.6 12.2L157.7 12.2L158.8 12.0L159.8 11.7L160.9 11.5L162.0 11.5L163.1 12.0L164.2 12.8L165.3 13.4L166.4 13.2L167.5 12.0L168.6 10.2L169.7 9.0L170.8 9.5L171.9 12.0L173.0 15.4L174.1 17.4L175.2 16.3L176.2 12.0L177.3 6.8L178.4 4.0L179.5 5.9L180.6 12.0L181.7 18.7L182.8 21.8L183.9 19.0L185.0 12.0L186.1 5.0L187.2 2.2L188.3 5.3L189.4 12.0L190.5 18.1L191.6 20.0L192.7 17.2L193.8 12.0L194.8 7.7L195.9 6.6L197.0 8.6L198.1 12.0L199.2 14.5L200.3 15.0L201.4 13.8L202.5 12.0L203.6 10.8L204.7 10.6L205.8 11.2L206.9 12.0L208.0 12.5L209.1 12.5L210.2 12.3L211.2 12.0L212.3 11.8L213.4 11.8L214.5 11.9L215.6 12.0L216.7 12.0L217.8 12.0L218.9 12.0L220.0 12.0L256.0 12.0"/></svg></div><div class="pipeline__sampling"><b>k-space sampling</b><div><span><svg viewBox="0 0 80 80" aria-hidden="true"><path class="pipeline__draw" pathLength="1" style="--c:var(--p3)" d="M40.0 40.0L40.1 40.0L40.3 40.1L40.4 40.1L40.5 40.2L40.6 40.3L40.7 40.4L40.7 40.6L40.7 40.7L40.8 40.9L40.7 41.1L40.7 41.3L40.6 41.4L40.5 41.6L40.4 41.8L40.2 41.9L40.1 42.1L39.8 42.2L39.6 42.3L39.3 42.4L39.1 42.4L38.8 42.5L38.5 42.4L38.2 42.4L37.9 42.3L37.6 42.2L37.2 42.0L37.0 41.8L36.7 41.5L36.4 41.3L36.2 40.9L36.0 40.6L35.8 40.2L35.7 39.8L35.6 39.4L35.6 38.9L35.6 38.4L35.6 38.0L35.7 37.5L35.9 37.0L36.1 36.5L36.3 36.1L36.7 35.6L37.0 35.2L37.4 34.8L37.9 34.5L38.4 34.2L39.0 33.9L39.5 33.7L40.2 33.6L40.8 33.5L41.4 33.5L42.1 33.5L42.8 33.6L43.4 33.8L44.1 34.1L44.7 34.4L45.3 34.8L45.9 35.3L46.5 35.8L46.9 36.4L47.4 37.0L47.8 37.7L48.1 38.4L48.3 39.2L48.5 40.0L48.6 40.8L48.6 41.7L48.5 42.5L48.4 43.4L48.1 44.3L47.8 45.1L47.3 45.9L46.8 46.7L46.2 47.4L45.6 48.1L44.8 48.7L44.0 49.2L43.2 49.7L42.2 50.1L41.3 50.4L40.3 50.6L39.2 50.7L38.2 50.7L37.1 50.6L36.1 50.4L35.0 50.1L34.0 49.7L33.0 49.1L32.1 48.5L31.2 47.8L30.4 47.0L29.6 46.1L29.0 45.1L28.4 44.1L27.9 43.0L27.6 41.8L27.3 40.6L27.2 39.4L27.2 38.1L27.3 36.9L27.5 35.6L27.9 34.4L28.4 33.2L29.0 32.0L29.7 30.9L30.6 29.8L31.5 28.9L32.5 28.0L33.7 27.2L34.9 26.6L36.2 26.0L37.5 25.6L38.9 25.3L40.4 25.1L41.8 25.1L43.3 25.2L44.7 25.4L46.2 25.9L47.6 26.4L48.9 27.1L50.2 27.9L51.4 28.9L52.5 29.9L53.6 31.1L54.5 32.4L55.3 33.8L55.9 35.3L56.4 36.8L56.8 38.4L57.0 40.0L57.1 41.7L56.9 43.3L56.7 45.0L56.2 46.6L55.6 48.2L54.9 49.7L54.0 51.2L52.9 52.6L51.7 53.9L50.4 55.1L49.0 56.1L47.4 57.0L45.8 57.8L44.1 58.4L42.3 58.8L40.5 59.1L38.6 59.2L36.7 59.1L34.9 58.8L33.0 58.3L31.2 57.7L29.5 56.9L27.9 55.9L26.3 54.7L24.8 53.4L23.5 52.0L22.3 50.4L21.3 48.7L20.4 46.9L19.7 45.0L19.2 43.0L18.8 41.0L18.7 39.0L18.8 36.9L19.1 34.8L19.5 32.8L20.2 30.8L21.1 28.9L22.1 27.0L23.4 25.3L24.8 23.6L26.3 22.1L28.1 20.8L29.9 19.6L31.9 18.6L34.0 17.8L36.1 17.2L38.3 16.8L40.6 16.6L42.8 16.6L45.1 16.9L47.4 17.4L49.6 18.1L51.7 19.0L53.7 20.1L55.7 21.4L57.5 22.9L59.2 24.6L60.7 26.5L62.0 28.5L63.1 30.6L64.1 32.8L64.8 35.2L65.3 37.6L65.5 40.0L65.5 42.5L65.3 44.9L64.8 47.4L64.1 49.8L63.2 52.2L62.0 54.4L60.6 56.5L59.0 58.5L57.2 60.4L55.2 62.1L53.1 63.5L50.8 64.8L48.4 65.9L45.9 66.7L43.3 67.3L40.7 67.6L38.0 67.7L35.3 67.5L32.6 67.0L30.0 66.3L27.5 65.3L25.0 64.1L22.7 62.7L20.5 61.0L18.5 59.1L16.6 57.0L15.0 54.7L13.6 52.3L12.4 49.7L11.4 47.0L10.8 44.3L10.4 41.4L10.2 38.6L10.4 35.7L10.8 32.8L11.5 30.0L12.5 27.2L13.7 24.6L15.2 22.0L17.0 19.6L19.0 17.4L21.2 15.4L23.6 13.6L26.1 12.0L28.9 10.7L31.7 9.6L34.7 8.8L37.7 8.3L40.8 8.1L43.9 8.2L46.9 8.6L50.0 9.3L53.0 10.3L55.8 11.5L58.6 13.1L61.2 14.9L63.6 17.0L65.8 19.3L67.8 21.8L69.5 24.5L71.0 27.4L72.2 30.4L73.1 33.5L73.7 36.7L74.0 40.0"/></svg>Spiral</span><span><svg viewBox="0 0 80 80" aria-hidden="true"><path stroke="var(--p2)" d="M6.0 40.0L74.0 40.0M8.6 27.0L71.4 53.0M16.0 16.0L64.0 64.0M27.0 8.6L53.0 71.4M40.0 6.0L40.0 74.0M53.0 8.6L27.0 71.4M64.0 16.0L16.0 64.0M71.4 27.0L8.6 53.0"/></svg>Radial</span><span><svg viewBox="0 0 80 80" aria-hidden="true"><g style="fill:var(--p5);stroke:none"><circle cx="40.0" cy="40.0" r="3.0"/><circle cx="39.5" cy="40.4" r="3.0"/><circle cx="40.1" cy="38.7" r="2.9"/><circle cx="41.1" cy="41.5" r="2.9"/><circle cx="37.6" cy="39.6" r="2.9"/><circle cx="42.6" cy="38.4" r="2.8"/><circle cx="39.1" cy="43.5" r="2.8"/><circle cx="38.1" cy="36.3" r="2.8"/><circle cx="44.5" cy="41.6" r="2.8"/><circle cx="35.1" cy="42.0" r="2.7"/><circle cx="42.5" cy="34.6" r="2.7"/><circle cx="41.9" cy="46.2" r="2.7"/><circle cx="33.9" cy="36.5" r="2.6"/><circle cx="47.4" cy="38.4" r="2.6"/><circle cx="38.9" cy="31.4" r="2.6"/><circle cx="47.1" cy="46.0" r="2.5"/><circle cx="30.2" cy="40.4" r="2.5"/><circle cx="47.3" cy="32.7" r="2.5"/><circle cx="39.5" cy="50.9" r="2.5"/><circle cx="51.9" cy="41.6" r="2.4"/><circle cx="29.7" cy="47.1" r="2.4"/><circle cx="42.9" cy="27.3" r="2.3"/><circle cx="46.8" cy="51.8" r="2.3"/><circle cx="26.5" cy="35.7" r="2.3"/><circle cx="53.3" cy="33.8" r="2.3"/><circle cx="34.1" cy="54.0" r="2.2"/><circle cx="34.7" cy="25.2" r="2.2"/><circle cx="23.8" cy="44.3" r="2.2"/><circle cx="43.0" cy="57.6" r="2.1"/><circle cx="25.5" cy="28.7" r="2.1"/><circle cx="58.9" cy="38.4" r="2.1"/><circle cx="19.1" cy="38.1" r="1.9"/><circle cx="57.2" cy="27.0" r="1.9"/><circle cx="62.3" cy="46.1" r="1.8"/><circle cx="19.0" cy="50.8" r="1.8"/><circle cx="26.7" cy="62.7" r="1.7"/><circle cx="12.4" cy="43.4" r="1.6"/><circle cx="41.1" cy="68.8" r="1.6"/><circle cx="69.8" cy="41.5" r="1.5"/><circle cx="16.6" cy="59.4" r="1.5"/><circle cx="57.8" cy="65.9" r="1.4"/></g></svg>Sparse</span></div></div></div>
+    </div>
+    <div class="pipeline__panel is-active" id="pipeline-panel-4" role="tabpanel" aria-labelledby="pipeline-tab-4" style="--c: var(--p4)">
+      <p class="pipeline__heading"><b>4. Reconstruction</b>: recover the spatiotemporal signal</p>
+      <div class="pipeline__body pipeline__body--column"><div class="pipeline__item"><div class="pipeline__pictures"><img src="/images/pipeline/kspace.webp" width="85" height="88" alt="" loading="lazy" decoding="async"><img src="/images/pipeline/mask1.webp" width="58" height="90" alt="" loading="lazy" decoding="async"><img src="/images/pipeline/mask2.webp" width="51" height="90" alt="" loading="lazy" decoding="async"><img src="/images/pipeline/mask3.webp" width="48" height="90" alt="" loading="lazy" decoding="async"></div><b>Input</b><small>undersampled k-space over time</small></div><span class="pipeline__arrow" aria-hidden="true">→</span><div class="pipeline__item"><div class="pipeline__pictures"><img src="/images/pipeline/algorithm.webp" width="97" height="77" alt="" loading="lazy" decoding="async"></div><b>Algorithm</b></div><span class="pipeline__arrow" aria-hidden="true">→</span><div class="pipeline__item"><div class="pipeline__pictures"><img src="/images/pipeline/volumes.webp" width="288" height="104" alt="" loading="lazy" decoding="async"></div><b>Output</b><small>4D fMRI (3D + time)</small></div></div>
+    </div>
+    <div class="pipeline__panel" id="pipeline-panel-5" role="tabpanel" aria-labelledby="pipeline-tab-5" style="--c: var(--p5)">
+      <p class="pipeline__heading"><b>5. Downstream uses</b>: what the images are for</p>
+      <div class="pipeline__uses"><div><div class="pipeline__pictures"><img src="/images/pipeline/activation.webp" width="99" height="86" alt="" loading="lazy" decoding="async"></div><div><b>Activation analysis (GLM)</b><small>Statistical inference of task effects</small></div></div><div><div class="pipeline__pictures"><svg viewBox="0 0 84 80" aria-hidden="true"><path stroke="var(--p-text)" stroke-width="1.5" d="M12 30L28 10M28 10L50 14M50 14L70 28M70 28L74 50M74 50L58 70M58 70L34 68M34 68L12 54M12 54L12 30M12 30L38 36M28 10L38 36M50 14L38 36M38 36L54 46M70 28L54 46M74 50L54 46M58 70L54 46M34 68L38 36M12 54L38 36M34 68L54 46M50 14L54 46"/><g style="fill:var(--p3);stroke:none"><circle cx="12" cy="30" r="4.6"/><circle cx="28" cy="10" r="4.6"/><circle cx="50" cy="14" r="4.6"/><circle cx="70" cy="28" r="4.6"/><circle cx="74" cy="50" r="4.6"/><circle cx="58" cy="70" r="4.6"/><circle cx="34" cy="68" r="4.6"/><circle cx="12" cy="54" r="4.6"/><circle cx="38" cy="36" r="4.6"/><circle cx="54" cy="46" r="4.6"/></g></svg></div><div><b>Functional connectivity</b><small>Correlation and network analysis</small></div></div><div><div class="pipeline__pictures"><img src="/images/pipeline/brain2.webp" width="58" height="63" alt="" loading="lazy" decoding="async"><img src="/images/pipeline/scene.webp" width="60" height="64" alt="" loading="lazy" decoding="async"></div><div><b>Decoding (brain → stimulus)</b><small>Predict stimulus or behavior from brain activity</small></div></div><div><div class="pipeline__pictures"><img src="/images/pipeline/scene.webp" width="60" height="64" alt="" loading="lazy" decoding="async"><img src="/images/pipeline/brain2.webp" width="58" height="63" alt="" loading="lazy" decoding="async"></div><div><b>Encoding (stimulus → brain)</b><small>Predict brain activity from stimulus or features</small></div></div><div><div class="pipeline__pictures"><img src="/images/pipeline/clinical.webp" width="73" height="73" alt="" loading="lazy" decoding="async"></div><div><b>Clinical &amp; biomarkers</b><small>Diagnosis, prognosis, treatment monitoring</small></div></div></div>
+    </div>
+  </div>
+  <p class="pipeline__goal"><strong>Reconstruction quality directly shapes all downstream inferences and decisions.</strong></p>
 </figure>
+<script>
+(function () {
+  // The two figures of the research interests: tabs, and motion only while on screen.
+  document.querySelectorAll(".approach, .pipeline").forEach(function (figure) {
+    const list = figure.querySelector("[role=tablist]");
+    const tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+    list.hidden = false;
+    figure.classList.add("is-ready");
+
+    function show(tab) {
+      tabs.forEach(function (other) {
+        const on = other === tab;
+        other.setAttribute("aria-selected", String(on));
+        other.tabIndex = on ? 0 : -1;
+        document.getElementById(other.getAttribute("aria-controls")).classList.toggle("is-active", on);
+      });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { show(tab); });
+      tab.addEventListener("keydown", function (event) {
+        const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!step) return;
+        const next = tabs[(index + step + tabs.length) % tabs.length];
+        show(next);
+        next.focus();
+      });
+    });
+
+    new IntersectionObserver(function (entries) {
+      figure.classList.toggle("is-playing", entries[entries.length - 1].isIntersecting);
+    }).observe(figure);
+  });
+}());
+</script>
 
 - **Foundation models** for brain imaging
 - fMRI based **brain decoding**
