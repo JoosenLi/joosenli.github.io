@@ -142,6 +142,9 @@
     .pipeline__title { padding-right: 2em; }
   }
 
+  /* stays in place when its tabs have different heights */
+  .explainer__dialog--tabs { margin-top: 2.5vh; }
+
   .explainer__close {
     position: sticky;
     z-index: 5;
